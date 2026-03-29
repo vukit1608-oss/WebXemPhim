@@ -1,0 +1,40 @@
+﻿@model WebXemPhim.Models.TheLoai
+@{ ViewBag.Title = "Xóa Thể Loại"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container" style="margin-top:80px; margin-bottom:50px; color:#ddd;">
+
+    <h2 class="text-uppercase" style="color:#d9534f; border-bottom:2px solid #333; padding-bottom:10px;">
+        <i class="glyphicon glyphicon-trash"></i> XÁC NHẬN XÓA THỂ LOẠI
+    </h2>
+
+    <div class="alert alert-danger" style="margin-top:20px; color:#a94442; background-color:#f2dede; border-color:#ebccd1;">
+        <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa thể loại này không? Hành động này không thể hoàn tác.
+    </div>
+
+    <div class="row" style="background:#1a1c22; padding:30px; border-radius:10px; border:1px solid #d9534f;">
+        <div class="col-md-12 text-center">
+
+            <h3 style="color:#fff; margin-top:0;">
+                Thể loại: <span style="color:#d9534f; font-weight:bold;">@Model.TenTheLoai</span>
+            </h3>
+
+            <div style="margin: 20px auto; max-width: 600px; text-align: left; background: #222; padding: 15px; border-radius: 5px;">
+                <label style="color:#bbb;">Mô tả:</label>
+                <p style="color:#fff;">@Model.MoTa</p>
+            </div>
+
+            <hr style="border-color:#333;" />
+
+            <div style="margin-top:30px;">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="glyphicon glyphicon-trash"></i> XÓA NGAY
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-default btn-lg" style="margin-left:10px;">Hủy bỏ</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

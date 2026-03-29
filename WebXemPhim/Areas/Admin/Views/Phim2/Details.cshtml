@@ -1,0 +1,73 @@
+﻿@model WebXemPhim.Models.Phim
+@{ ViewBag.Title = "Chi tiết Phim"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<style>
+    .detail-label {
+        color: #888;
+        font-weight: bold;
+        width: 150px;
+        display: inline-block;
+    }
+
+    .detail-value {
+        color: #fff;
+    }
+
+    .detail-row {
+        border-bottom: 1px solid #333;
+        padding: 10px 0;
+    }
+</style>
+
+<div class="container" style="margin-top:80px; margin-bottom:50px;">
+    <h2 class="text-uppercase" style="color:#5bc0de; border-bottom:2px solid #333; padding-bottom:10px;">
+        <i class="glyphicon glyphicon-info-sign"></i> CHI TIẾT PHIM: @Model.TenPhim
+    </h2>
+
+    <div class="row" style="background:#1a1c22; padding:30px; border-radius:10px; margin-top:20px;">
+        <div class="col-md-4 text-center">
+            <img src="@Url.Content("~/Images1/" + Model.AnhPoster)" style="width:100%; max-width:300px; border:5px solid #333; border-radius:5px;" />
+            <br /><br />
+            @if (!string.IsNullOrEmpty(Model.AnhSlider))
+            {
+                <p style="color:#888;">Ảnh Slider:</p>
+                <img src="@Url.Content("~/Images1/slider/" + Model.AnhSlider)" style="width:100%; border:1px solid #555;" />
+            }
+        </div>
+
+        <div class="col-md-8" style="color:#ddd; font-size:15px;">
+            <div class="detail-row">
+                <span class="detail-label">Tên Gốc:</span> <span class="detail-value">@Model.TenGoc</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Đạo Diễn:</span> <span class="detail-value">@Model.DaoDien</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Diễn Viên:</span> <span class="detail-value">@Model.DienVien</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Năm SX:</span> <span class="detail-value">@Model.NamSanXuat</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Thời Lượng:</span> <span class="detail-value">@Model.ThoiLuong phút</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Điểm Đánh Giá:</span> <span class="detail-value" style="color:gold;">@Model.DiemDanhGia <i class="glyphicon glyphicon-star"></i></span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Lượt Xem:</span> <span class="detail-value">@Model.LuotXem</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Mô Tả:</span>
+                <p style="margin-top:5px; line-height:1.6;">@Model.MoTa</p>
+            </div>
+
+            <div style="margin-top:30px;">
+                <a href="@Url.Action("Edit", new { id = Model.ID })" class="btn btn-warning btn-lg">
+                    <i class="glyphicon glyphicon-pencil"></i> Sửa Phim
+                </a>
+                <a href="@Url.Action("Index")" class="btn btn-default btn-lg">Quay lại danh sách</a>
+            </div>
+        </div>
+    </div>
+</div>

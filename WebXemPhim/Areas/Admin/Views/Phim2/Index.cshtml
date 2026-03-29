@@ -1,0 +1,77 @@
+﻿@model IEnumerable<WebXemPhim.Models.Phim>
+@{ 
+    ViewBag.Title = "Quản lý Phim"; 
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<div class="container" style="margin-top:20px; min-height:800px;">
+    <h2 class="admin-title"><i class="glyphicon glyphicon-film"></i> DANH SÁCH PHIM</h2>
+
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-md-6">
+            <a href="@Url.Action("Index", "Home2", new { area = "Admin" })" class="btn btn-success btn-lg" style="border: 1px solid #00cc33;">
+                <i class="glyphicon glyphicon-arrow-left"></i> Về trang chủ Admin
+            </a>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-success btn-lg">
+                <i class="glyphicon glyphicon-plus"></i> Thêm phim mới
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th>Poster</th>
+                    <th>Tên Phim</th>
+                    <th>Thông tin</th>
+                    <th>Trạng thái</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@Url.Content("~/Images1/" + item.AnhPoster)" class="admin-thumb" />
+                        </td>
+                        <td style="max-width: 200px;">
+                            <strong style="color:#00cc33; font-size:16px;">@item.TenPhim</strong><br />
+                            <small class="text-muted">@item.TenGoc</small>
+                        </td>
+                        <td>
+                            <i class="glyphicon glyphicon-time"></i> @item.ThoiLuong phút <br />
+                            <i class="glyphicon glyphicon-calendar"></i> @item.NamSanXuat <br />
+                            <i class="glyphicon glyphicon-globe"></i> @(item.QuocGia != null ? item.QuocGia.TenQuocGia : "N/A")
+                        </td>
+                        <td>
+                            @if (item.TrangThai == true)
+                            {
+                                <span class="badge-active">Hoàn tất</span>
+                            }
+                            else
+                            {
+                                <span class="badge-locked">Đang chiếu</span>
+                            }
+
+                            @if (item.LaPhimDeCu == true)
+                            {
+                                <div style="margin-top:5px; color:#f0ad4e; font-size:11px;">
+                                    <i class="glyphicon glyphicon-star"></i> Đề cử
+                                </div>
+                            }
+                        </td>
+                        <td style="min-width: 150px;">
+                            <a href="@Url.Action("Edit", new { id = item.ID })" class="btn btn-primary btn-xs btn-action"><i class="glyphicon glyphicon-pencil"></i></a>
+                            <a href="@Url.Action("Details", new { id = item.ID })" class="btn btn-info btn-xs btn-action"><i class="glyphicon glyphicon-eye-open"></i></a>
+                            <a href="@Url.Action("Delete", new { id = item.ID })" class="btn btn-danger btn-xs btn-action"><i class="glyphicon glyphicon-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

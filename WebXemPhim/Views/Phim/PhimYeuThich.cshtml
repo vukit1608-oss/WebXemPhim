@@ -1,0 +1,129 @@
+﻿@model List<WebXemPhim.Models.Phim>
+@{
+    ViewBag.Title = "Tủ phim yêu thích";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container" style="margin-top: 50px; min-height: 600px;">
+
+    <div class="row" style="margin-bottom: 30px; border-bottom: 1px solid #333; padding-bottom: 10px;">
+        <div class="col-md-12">
+            <h2 style="color:#00cc33; font-weight:bold; text-transform: uppercase;">
+                <i class="glyphicon glyphicon-heart"></i> Tủ Phim Yêu Thích
+            </h2>
+            <p style="color:#888;">Bạn đã lưu @Model.Count bộ phim.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        @if (Model.Count == 0)
+        {
+            <div class="col-md-12 text-center" style="margin-top: 50px;">
+                <p style="color: #666; font-size: 18px;">Bạn chưa lưu bộ phim nào.</p>
+                <a href="/" class="btn btn-success">Tìm phim ngay</a>
+            </div>
+        }
+        else
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-lg-2 col-md-3 col-sm-4 col-xs-6 movie-item-@item.ID" style="margin-bottom: 30px;">
+                    <div class="movie-card" style="position: relative;">
+
+                        <button class="btn-remove-fav" data-id="@item.ID" title="Bỏ yêu thích">
+                            <i class="glyphicon glyphicon-remove"></i>
+                        </button>
+
+                        <a href="/Phim/ChiTiet/@item.ID">
+                            <div style="position:relative; overflow: hidden; border-radius: 6px;">
+                                <img src="@Url.Content("~/Images1/" + item.AnhPoster)"
+                                     style="width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 0.3s;"
+                                     class="poster-img">
+
+                                <span style="position:absolute; bottom:5px; right:5px; background:rgba(0,0,0,0.7); color:#fff; font-size:11px; padding:2px 6px; border-radius:4px;">
+                                    @(item.TrangThai == true ? "Full" : "Đang chiếu")
+                                </span>
+                            </div>
+
+                            <div class="movie-title" style="margin-top: 10px; color: #fff; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                @item.TenPhim
+                            </div>
+                            <div style="font-size: 12px; color: #888;">@item.TenGoc</div>
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    /* CSS nút Xóa */
+    .btn-remove-fav {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        z-index: 100;
+        background: rgba(0,0,0,0.6);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        font-size: 12px;
+        display: none; /* Mặc định ẩn */
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-remove-fav:hover {
+            background: #d9534f; /* Màu đỏ khi hover */
+            transform: scale(1.1);
+        }
+    /* Chỉ hiện nút xóa khi di chuột vào phim */
+    .movie-card:hover .btn-remove-fav {
+        display: block;
+    }
+
+    /* Hiệu ứng hover ảnh */
+    .movie-card:hover .poster-img {
+        transform: scale(1.05);
+    }
+
+    .movie-card:hover .movie-title {
+        color: #00cc33 !important;
+    }
+</style>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.btn-remove-fav').click(function (e) {
+                e.preventDefault();
+
+                if(!confirm('Bạn chắc chắn muốn xóa phim này khỏi danh sách yêu thích?')) return;
+
+                var btn = $(this);
+                var id = btn.data('id');
+
+                $.ajax({
+                    url: '/Phim/XoaYeuThich',
+                    type: 'POST',
+                    data: { idPhim: id },
+                    success: function (res) {
+                        if (res.success) {
+                            // Hiệu ứng mờ dần và biến mất
+                            $('.movie-item-' + id).fadeOut(300, function() {
+                                $(this).remove();
+                                // Reload nếu hết phim để hiện thông báo trống
+                                if ($('.movie-card').length == 0) location.reload();
+                            });
+                        } else {
+                            alert('Có lỗi xảy ra, vui lòng thử lại.');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+}

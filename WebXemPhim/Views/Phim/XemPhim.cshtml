@@ -1,0 +1,249 @@
+﻿@model WebXemPhim.Models.Phim
+@{
+    ViewBag.Title = Model.TenPhim;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var tapHienTai = ViewBag.TapHienTai as WebXemPhim.Models.TapPhim;
+    var listTap = ViewBag.ListTap as List<WebXemPhim.Models.TapPhim>;
+    var listBinhLuan = ViewBag.BinhLuan as List<WebXemPhim.Models.BinhLuan>;
+    var listTheLoai = ViewBag.TheLoai as List<WebXemPhim.Models.TheLoai>;
+}
+
+<style>
+    .watch-page {
+        background-color: #111319;
+        min-height: 100vh;
+        color: #ddd;
+        padding-bottom: 50px;
+    }
+
+    /* PLAYER */
+    .player-area {
+        background: #000;
+        width: 100%;
+        margin-top: -20px;
+    }
+
+    .player-container {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    /* INFO */
+    .movie-info-container {
+        max-width: 1100px;
+        margin: 30px auto;
+        display: flex;
+        gap: 30px;
+        padding: 0 15px;
+    }
+
+    .movie-poster-small {
+        width: 220px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    .movie-details h1 {
+        color: #00cc33;
+        margin-top: 0;
+        font-weight: bold;
+    }
+
+    /* EPISODE BUTTONS */
+    .ep-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .ep-btn {
+        background: #23252b;
+        border: 1px solid #444;
+        color: #ccc;
+        padding: 8px 15px;
+        border-radius: 4px;
+        text-decoration: none;
+        min-width: 50px;
+        text-align: center;
+    }
+
+        .ep-btn:hover, .ep-btn.active {
+            background: #00cc33;
+            color: #fff;
+            border-color: #00cc33;
+            text-decoration: none;
+        }
+
+    /* COMMENT */
+    .comment-sec {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 15px;
+        margin-bottom: 50px;
+    }
+
+    .user-cmt {
+        border-bottom: 1px solid #333;
+        padding: 15px 0;
+    }
+
+    .star-rating {
+        unicode-bidi: bidi-override;
+        direction: rtl;
+        text-align: left;
+        display: inline-block;
+    }
+
+        .star-rating > input {
+            display: none;
+        }
+
+        .star-rating > label {
+            display: inline-block;
+            padding: 0 2px;
+            font-size: 20px;
+            color: #444;
+            cursor: pointer;
+        }
+
+            .star-rating > label:hover, .star-rating > label:hover ~ label, .star-rating > input:checked ~ label {
+                color: #f5c518;
+            }
+</style>
+
+<div class="watch-page">
+
+    <div class="player-area">
+        <div class="player-container">
+            <div class="embed-responsive embed-responsive-16by9">
+                @if (tapHienTai != null)
+                {
+                    <video controls autoplay class="embed-responsive-item" poster="@Url.Content("~/Images1/" + Model.AnhPoster)">
+                        <source src="@tapHienTai.LinkServer1" type="video/mp4">
+                        Trình duyệt không hỗ trợ.
+                    </video>
+                }
+                else
+                {
+                    <div style="display:flex; align-items:center; justify-content:center; height:100%; color:#fff; flex-direction:column; padding: 50px;">
+                        <i class="glyphicon glyphicon-film" style="font-size:50px; margin-bottom:20px;"></i>
+                        <h3>Phim đang cập nhật tập mới, vui lòng quay lại sau!</h3>
+                        <p>(Admin chưa thêm dữ liệu vào bảng TapPhim cho phim ID: @Model.ID)</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="movie-info-container">
+        <div class="hidden-xs hidden-sm">
+            <img src="@Url.Content("~/Images1/" + Model.AnhPoster)" class="movie-poster-small">
+        </div>
+
+        <div class="movie-details" style="flex:1;">
+            <h1>@Model.TenPhim</h1>
+            <p style="font-size:18px; color:#888;">@Model.TenGoc (@Model.NamSanXuat)</p>
+
+            <div style="margin: 15px 0;">
+                <span style="color:#f5c518; font-weight:bold; font-size:16px; margin-right: 15px;">
+                    @Model.DiemDanhGia <i class="glyphicon glyphicon-star"></i>
+                </span>
+                <span style="margin-right: 15px;">@Model.ThoiLuong phút</span>
+                <span>@Model.LuotXem lượt xem</span>
+            </div>
+
+            <p style="line-height:1.6; color:#bbb;">@Model.MoTa</p>
+
+            <button class="btn btn-default btn-add-fav" data-id="@Model.ID" style="background:#333; color:#fff; border:none; margin-top:10px;">
+                <i class="glyphicon glyphicon-plus"></i> Thêm vào Tủ Phim
+            </button>
+
+            <div style="margin-top:20px;">
+                <h4 style="border-left:4px solid #00cc33; padding-left:10px; color:#fff;">CHỌN TẬP</h4>
+                <div class="ep-grid">
+                    @if (listTap != null && listTap.Count > 0)
+                    {
+                        foreach (var t in listTap)
+                        {
+                            string active = (tapHienTai != null && t.ID == tapHienTai.ID) ? "active" : "";
+                            <a href="/Phim/XemPhim?id=@Model.ID&tap=@t.SoTap" class="ep-btn @active">@t.SoTap</a>
+                        }
+                    }
+                    else
+                    {
+                        <span>Chưa có tập nào.</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-sec">
+        <h3 style="border-bottom:1px solid #333; padding-bottom:10px;">Bình luận</h3>
+
+        @if (Session["TaiKhoan"] != null)
+        {
+            <form action="/Phim/GuiBinhLuan" method="post">
+                <input type="hidden" name="PhimID" value="@Model.ID" />
+                <div style="margin-bottom:10px;">
+                    <span style="margin-right:10px;">Đánh giá:</span>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="DiemVote" value="10" /><label for="star5">★</label>
+                        <input type="radio" id="star4" name="DiemVote" value="8" /><label for="star4">★</label>
+                        <input type="radio" id="star3" name="DiemVote" value="6" checked /><label for="star3">★</label>
+                        <input type="radio" id="star2" name="DiemVote" value="4" /><label for="star2">★</label>
+                        <input type="radio" id="star1" name="DiemVote" value="2" /><label for="star1">★</label>
+                    </div>
+                </div>
+                <textarea name="NoiDung" class="form-control" rows="3" placeholder="Viết cảm nghĩ..." style="background:#222; color:#fff; border:1px solid #444;"></textarea>
+                <button type="submit" class="btn btn-success" style="margin-top:10px; background:#00cc33; border:none;">Gửi</button>
+            </form>
+        }
+        else
+        {
+            <p>Vui lòng <a href="/Auth/DangNhap" style="color:#00cc33;">đăng nhập</a> để bình luận.</p>
+        }
+
+        <div style="margin-top:30px;">
+            @if (listBinhLuan != null && listBinhLuan.Count > 0)
+            {
+                foreach (var bl in listBinhLuan)
+                {
+                    <div class="user-cmt">
+                        <strong style="color:#00cc33;">@bl.NguoiDung.HoTen</strong>
+                        <span style="color:#f5c518; font-size:12px; margin-left:10px;">@bl.DiemVote/10 ★</span>
+                        <p style="margin:5px 0; color:#ddd;">@bl.NoiDung</p>
+                        <small style="color:#666;">@bl.NgayDang</small>
+                    </div>
+                }
+            }
+            else
+            {
+                <p>Chưa có bình luận nào.</p>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.btn-add-fav').click(function (e) {
+                e.preventDefault();
+                var btn = $(this);
+                $.ajax({
+                    url: '/Phim/ThemYeuThich',
+                    type: 'POST',
+                    data: { idPhim: btn.data('id') },
+                    success: function (res) {
+                        alert(res.message);
+                        if (res.success) btn.html('<i class="glyphicon glyphicon-ok"></i> Đã lưu');
+                        else if (res.message.includes("đăng nhập")) window.location.href = "/Auth/DangNhap";
+                    }
+                });
+            });
+        });
+    </script>
+}

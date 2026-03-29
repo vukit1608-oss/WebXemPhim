@@ -1,0 +1,159 @@
+﻿@model WebXemPhim.Models.Phim
+@{
+    ViewBag.Title = "Cập nhật Phim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // 1. KẾT NỐI CSDL
+    WebXemPhim.Models.WebXemPhimEntities db = new WebXemPhim.Models.WebXemPhimEntities();
+    var listTheLoai = db.TheLoai.ToList();
+
+    // 2. Lấy danh sách ID thể loại của phim hiện tại để so sánh
+    // Lưu ý: Nếu Model.TheLoai bị null thì tạo list rỗng để tránh lỗi
+    var currentGenres = Model.TheLoai != null ? Model.TheLoai.Select(g => g.ID).ToList() : new List<int>();
+}
+
+<div class="container" style="margin-top:80px; margin-bottom:50px; color:#ddd;">
+    <h2 class="text-uppercase" style="color:#f0ad4e; border-bottom:2px solid #333; padding-bottom:10px;">
+        <i class="glyphicon glyphicon-pencil"></i> CẬP NHẬT PHIM
+    </h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.ID)
+
+        @Html.HiddenFor(model => model.LuotXem)
+        @Html.HiddenFor(model => model.DiemDanhGia)
+
+<div class="form-horizontal" style="background:#1a1c22; padding:30px; border-radius:10px; margin-top:20px;">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="form-group">
+                <label class="control-label col-md-3">Tên Phim</label>
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.TenPhim, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Tên Gốc</label>
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.TenGoc, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Đạo diễn</label>
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.DaoDien, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Diễn viên</label>
+                <div class="col-md-9">
+                    @Html.EditorFor(model => model.DienVien, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="control-label col-md-3">Quốc Gia</label>
+                <div class="col-md-9">
+                    @Html.DropDownList("QuocGiaID", null, htmlAttributes: new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3">Thể Loại</label>
+                <div class="col-md-9">
+                    <div style="max-height: 150px; overflow-y: auto; background: #2a2d36; border: 1px solid #444; padding: 10px; border-radius: 4px;">
+                        @foreach (var item in listTheLoai)
+                        {
+                            // Kiểm tra xem phim có thuộc thể loại này không
+                            bool isChecked = currentGenres.Contains(item.ID);
+
+                            <div class="checkbox" style="margin-top: 0; margin-bottom: 5px;">
+                                <label style="color: #ccc;">
+                                    <input type="checkbox" name="selectedGenres" value="@item.ID" @(isChecked ? "checked" : "")> @item.TenTheLoai
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-3">Mô Tả</label>
+                <div class="col-md-9">
+                    @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = "5" })
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="form-group">
+                <label class="control-label col-md-4">Poster</label>
+                <div class="col-md-8">
+                    <img src="@Url.Content("~/Images1/" + Model.AnhPoster)?v=@DateTime.Now.Ticks" style="width:100px; border:1px solid #555; margin-bottom:10px;" />
+                    @Html.EditorFor(model => model.AnhPoster, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-4">Slider</label>
+                <div class="col-md-8">
+                    @if (!string.IsNullOrEmpty(Model.AnhSlider))
+                    {
+                        <img src="@Url.Content("~/Images1/slider/" + Model.AnhSlider)" style="width:150px; border:1px solid #555; margin-bottom:10px;" />
+                    }
+                    @Html.EditorFor(model => model.AnhSlider, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-4">Thông số</label>
+                <div class="col-md-4">
+                    <small>Năm SX</small>
+                    @Html.EditorFor(model => model.NamSanXuat, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+                <div class="col-md-4">
+                    <small>Thời lượng</small>
+                    @Html.EditorFor(model => model.ThoiLuong, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-4">Trạng Thái</label>
+                <div class="col-md-8">
+                    <div class="checkbox">
+                        <label style="font-weight:bold; color:#00cc33;">
+                            @Html.EditorFor(model => model.TrangThai)
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label col-md-4">Nổi Bật</label>
+                <div class="col-md-8">
+                    <div class="checkbox">
+                        <label style="font-weight:bold; color:#00cc33;">
+                            @Html.EditorFor(model => model.LaPhimDeCu)
+                        </label>
+                    </div>
+                    <span style="margin-left: 5px;">Đề cử</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr style="border-color:#333;" />
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <button type="submit" class="btn btn-warning btn-lg">
+                <i class="glyphicon glyphicon-floppy-disk"></i> LƯU THAY ĐỔI
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-default btn-lg">Quay lại</a>
+        </div>
+    </div>
+</div>
+    }
+</div>

@@ -1,0 +1,253 @@
+﻿@{
+    ViewBag.Title = "Điều khoản sử dụng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS CHO TRANG ĐIỀU KHOẢN */
+    .terms-container {
+        background-color: #111319;
+        color: #ddd;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 50px 0;
+        min-height: 800px;
+    }
+
+    .terms-header h1 {
+        color: #00cc33; /* Xanh lá thương hiệu */
+        font-size: 32px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .terms-header p {
+        font-size: 14px;
+        color: #fff;
+        margin-bottom: 40px;
+        line-height: 1.6;
+    }
+
+    /* Accordion Style */
+    .accordion-list {
+        border-top: 1px solid #333;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #333;
+    }
+
+    .accordion-button {
+        background: none;
+        border: none;
+        color: #00cc33; /* Màu chữ xanh lá mạ */
+        width: 100%;
+        text-align: left;
+        padding: 15px 0;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+        outline: none;
+    }
+
+        .accordion-button:hover {
+            color: #fff;
+            padding-left: 10px;
+        }
+
+        /* Mũi tên chỉ xuống */
+        .accordion-button::after {
+            content: '\2304';
+            font-size: 18px;
+            color: #fff;
+            transition: transform 0.3s;
+        }
+
+        /* Khi mở thì xoay mũi tên */
+        .accordion-button.active::after {
+            transform: rotate(180deg);
+        }
+
+    /* Nội dung bên trong (Mặc định ẩn) */
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background-color: #1a1c22;
+        color: #ccc;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+        .accordion-content p {
+            padding: 15px 10px;
+            margin: 0;
+        }
+
+    .update-date {
+        margin-top: 40px;
+        font-size: 13px;
+        color: #fff;
+        font-weight: bold;
+    }
+</style>
+
+<div class="terms-container">
+    <div class="container">
+
+        <div class="terms-header">
+            <h1>QUY CHẾ SỬ DỤNG DỊCH VỤ</h1>
+            <p><strong>Xem Phim Lậu</strong> là dịch vụ xem video trực tuyến miễn phí. Quy chế Sử Dụng Dịch Vụ này, cùng với Chính Sách Quyền Riêng Tư, tạo nên một bản thỏa thuận pháp lý giữa bạn và <strong>Xem Phim Lậu</strong> về việc sử dụng dịch vụ trên trang web này.</p>
+        </div>
+
+        <div class="accordion-list">
+            <div class="accordion-item">
+                <button class="accordion-button">1. Đăng ký tài khoản</button>
+                <div class="accordion-content">
+                    <p>Để sử dụng đầy đủ các tính năng của dịch vụ, bạn cần đăng ký một tài khoản. Bạn cam kết cung cấp thông tin chính xác, đầy đủ và cập nhật. Bạn chịu trách nhiệm bảo mật thông tin tài khoản và mật khẩu của mình.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">2. Sử dụng dịch vụ</button>
+                <div class="accordion-content">
+                    <p>
+                        <strong>2.1. Định nghĩa dịch vụ:</strong> Dịch vụ cung cấp nội dung video trực tuyến theo yêu cầu.<br>
+                        <strong>2.2. Tính tiền dịch vụ:</strong> Hiện tại dịch vụ cung cấp miễn phí (có quảng cáo).<br>
+                        <strong>2.3. Huỷ gói:</strong> Bạn có thể ngừng sử dụng dịch vụ bất cứ lúc nào.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">3. Thanh toán dịch vụ</button>
+                <div class="accordion-content">
+                    <p>
+                        <strong>3.1. Bảng giá:</strong> Áp dụng cho các gói VIP (nếu có).<br>
+                        <strong>3.2. Phương thức thanh toán:</strong> Hỗ trợ thẻ ngân hàng, ví điện tử.<br>
+                        <strong>3.3. Chính sách không hoàn tiền:</strong> Các gói đã mua sẽ không được hoàn lại tiền.<br>
+                        <strong>3.4. Tự động gia hạn:</strong> Gói cước sẽ tự động gia hạn trừ khi bạn hủy trước thời hạn.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">4. Dịch vụ Xem Phim Lậu</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi cung cấp nền tảng xem phim trực tuyến với chất lượng cao. Chúng tôi có quyền thay đổi, ngừng hoặc chấm dứt cung cấp dịch vụ hoặc bất kỳ phần nào của dịch vụ vào bất cứ lúc nào mà không cần thông báo trước.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">5. CÁC HÀNH VI BỊ CẤM KHI SỬ DỤNG DỊCH VỤ</button>
+                <div class="accordion-content">
+                    <p>
+                        - Vi phạm pháp luật, quy định của nhà nước.<br>
+                        - Sao chép, phát tán nội dung mà không có sự cho phép.<br>
+                        - Sử dụng phần mềm can thiệp vào hệ thống (hack, cheat).<br>
+                        - Quấy rối, xúc phạm người dùng khác.
+                    </p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">6. Trao đổi thông tin</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi có thể gửi thông báo, quảng cáo hoặc thông tin liên quan đến dịch vụ qua email hoặc số điện thoại bạn đã đăng ký.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">7. Mật khẩu và Đăng nhập</button>
+                <div class="accordion-content">
+                    <p>Bạn có trách nhiệm bảo mật mật khẩu của mình. Không chia sẻ tài khoản cho người khác. Nếu phát hiện truy cập trái phép, hãy thông báo ngay cho chúng tôi.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">8. Quyền và trách nhiệm của Xem Phim Lậu</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi có quyền kiểm duyệt nội dung, khóa tài khoản vi phạm và phối hợp với cơ quan chức năng khi cần thiết. Chúng tôi cam kết bảo vệ thông tin người dùng theo Chính sách quyền riêng tư.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">9. Giới hạn trách nhiệm</button>
+                <div class="accordion-content">
+                    <p>Dịch vụ được cung cấp "như hiện trạng". Chúng tôi không chịu trách nhiệm về bất kỳ thiệt hại gián tiếp, ngẫu nhiên hoặc đặc biệt nào phát sinh từ việc sử dụng dịch vụ.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">10. THÔNG TIN VÀ BẢO MẬT</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi áp dụng các biện pháp an ninh để bảo vệ thông tin của bạn. Tuy nhiên, không có phương thức truyền tải nào qua internet là an toàn tuyệt đối.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">11. VI PHẠM</button>
+                <div class="accordion-content">
+                    <p>Nếu bạn vi phạm các điều khoản này, chúng tôi có quyền đơn phương chấm dứt quyền sử dụng dịch vụ của bạn mà không cần báo trước.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">12. GIẢI QUYẾT TRANH CHẤP, KHIẾU NẠI</button>
+                <div class="accordion-content">
+                    <p>Mọi tranh chấp phát sinh từ hoặc liên quan đến Điều khoản sử dụng này sẽ được giải quyết trước hết thông qua thương lượng. Nếu không đạt được thỏa thuận, tranh chấp sẽ được đưa ra tòa án có thẩm quyền tại Việt Nam.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">13. Quyền sở hữu trí tuệ</button>
+                <div class="accordion-content">
+                    <p>Tất cả nội dung, thương hiệu, logo, mã nguồn trên website đều thuộc sở hữu của chúng tôi hoặc các bên cấp phép. Bạn không được phép sử dụng cho mục đích thương mại mà không có sự đồng ý.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">14. Hiệu lực</button>
+                <div class="accordion-content">
+                    <p>Các điều khoản này có hiệu lực kể từ khi bạn bắt đầu sử dụng dịch vụ và vẫn có hiệu lực cho đến khi bị chấm dứt bởi bạn hoặc chúng tôi.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">15. ĐỒNG Ý</button>
+                <div class="accordion-content">
+                    <p>Bằng việc đăng ký và sử dụng dịch vụ, bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý tuân thủ tất cả các quy định trong Điều khoản sử dụng này.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="update-date">Bản cập nhật mới nhất: ngày 05/12/2025</p>
+
+    </div>
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion-button");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function () {
+            // Đóng mở class active để xoay mũi tên
+            this.classList.toggle("active");
+
+            // Lấy phần nội dung ngay sau nút
+            var content = this.nextElementSibling;
+
+            // Hiệu ứng trượt
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    }
+</script>

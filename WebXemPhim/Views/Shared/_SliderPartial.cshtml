@@ -1,0 +1,82 @@
+﻿@model List<WebXemPhim.Models.Phim>
+
+@if (Model != null && Model.Count > 0)
+{
+    <div id="mainCarousel" class="carousel slide" data-ride="carousel" data-interval="6000" data-pause="hover" style="margin-bottom: 60px;">
+
+        <ol class="carousel-indicators">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <li data-target="#mainCarousel" data-slide-to="@i" class="@(i == 0 ? "active" : "")"></li>
+            }
+        </ol>
+
+        <div class="carousel-inner">
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <div class="item @(i == 0 ? "active" : "")">
+
+                    <div class="slide-backdrop"
+                         style="background-image: url('@Url.Content("~/Images1/slider/" + (string.IsNullOrEmpty(Model[i].AnhSlider) ? Model[i].AnhPoster : Model[i].AnhSlider))');">
+                    </div>
+
+                    <div class="slide-overlay"></div>
+
+                    <div class="slide-content container">
+                        <div class="row" style="display:flex; align-items:center; height:100%;">
+
+                            <div class="col-md-7 slide-text">
+                                <h1 class="slide-title">@Model[i].TenPhim</h1>
+                                <h3 class="slide-subtitle" style="margin-bottom: 20px;">@Model[i].TenGoc</h3>
+
+                                <div class="slide-meta" style="font-size: 18px; color: #ddd; margin-bottom: 20px;">
+
+                                    <span class="meta-info" style="color: #00cc33; font-weight: bold;">
+                                        <i class="glyphicon glyphicon-star"></i> @Model[i].DiemDanhGia
+                                    </span>
+
+                                    <span style="color: #666; margin: 0 10px;">|</span> <span class="meta-info">@Model[i].NamSanXuat</span>
+
+                                    <span style="color: #666; margin: 0 10px;">|</span> <span class="meta-info">@Model[i].ThoiLuong phút</span>
+
+                                    
+
+                                </div>
+
+                                <p class="slide-desc">@Model[i].MoTa</p>
+
+                                <div class="slide-buttons">
+                                    <a href="/Phim/XemPhim?id=@Model[i].ID" class="btn btn-success btn-lg">
+                                        <i class="glyphicon glyphicon-play-circle"></i> XEM NGAY
+                                    </a>
+
+                                    <button class="btn btn-default btn-lg btn-add-fav"
+                                            data-id="@Model[i].ID"
+                                            style="background:rgba(255,255,255,0.1); color:#fff; border:1px solid #555; margin-left: 10px;">
+                                        <i class="glyphicon glyphicon-plus"></i> Thêm vào DS
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5 hidden-sm hidden-xs" style="text-align:center;">
+                                <a href="/Phim/XemPhim?id=@Model[i].ID">
+                                    <img src="@Url.Content("~/Images1/slider/" + (string.IsNullOrEmpty(Model[i].AnhSlider) ? Model[i].AnhPoster : Model[i].AnhSlider))"
+                                         class="slide-poster-3d"
+                                         style="width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover;"
+                                         alt="@Model[i].TenPhim">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <a class="left carousel-control" href="javascript:void(0);" data-target="#mainCarousel" data-slide="prev" style="background:none; width:80px; display:flex; align-items:center; justify-content:center;">
+            <span class="glyphicon glyphicon-chevron-left" style="font-size:40px;"></span>
+        </a>
+        <a class="right carousel-control" href="javascript:void(0);" data-target="#mainCarousel" data-slide="next" style="background:none; width:80px; display:flex; align-items:center; justify-content:center;">
+            <span class="glyphicon glyphicon-chevron-right" style="font-size:40px;"></span>
+        </a>
+    </div>
+}

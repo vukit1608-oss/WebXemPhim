@@ -1,0 +1,217 @@
+﻿@{
+    WebXemPhim.Models.WebXemPhimEntities PhimModel = new WebXemPhim.Models.WebXemPhimEntities();
+    var allGenres = PhimModel.TheLoai.ToList();
+}
+
+@functions {
+    public string TranslateGenre(string vietnameseName)
+    {
+        if (string.IsNullOrEmpty(vietnameseName)) return "";
+
+        // Khởi tạo từ điển với chế độ KHÔNG PHÂN BIỆT HOA THƯỜNG (IgnoreCase)
+        var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+            { "Hành Động", "Action" },
+            { "Tình Cảm", "Romance" },
+            { "Viễn Tưởng", "Sci-Fi" },
+            { "Hoạt Hình", "Animation" },
+            { "Hài Hước", "Comedy" },
+            { "Kinh Dị", "Horror" },
+            { "Tâm Lý", "Drama" },
+            { "Anime", "Anime" }, // Thêm các thể loại khác nếu cần
+            { "Tận Thế", "Apocalypse" }
+        };
+
+        // Trim() để cắt bỏ khoảng trắng thừa ở đầu/cuối nếu có
+        string key = vietnameseName.Trim();
+
+        return dict.ContainsKey(key) ? dict[key] : key;
+    }
+}
+
+<style>
+    /* --- CẤU TRÚC DROPDOWN --- */
+    .navbar-iqiyi .dropdown {
+        position: relative;
+    }
+
+        /* Tự động xổ xuống khi Hover + Hiệu ứng xuất hiện */
+        .navbar-iqiyi .dropdown:hover > .dropdown-menu {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+    /* Style chung cho bảng menu con */
+    .navbar-iqiyi .dropdown-menu {
+        background-color: #23252b;
+        border: none;
+        border-top: 3px solid #00cc33; /* Viền xanh đồng nhất */
+        border-radius: 0 0 4px 4px;
+        margin-top: 0;
+        padding: 5px 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    /* Cầu nối vô hình (Lấp khe hở để không bị mất menu khi di chuột) */
+    .navbar-iqiyi .dropdown > .dropdown-menu::before {
+        content: "";
+        display: block;
+        position: absolute;
+        top: -15px; /* Mở rộng vùng nhận diện lên trên */
+        left: 0;
+        width: 100%;
+        height: 15px;
+        background: transparent;
+    }
+
+    /* --- MÀU CHỮ & LINK (QUAN TRỌNG: GHI ĐÈ CSS CŨ) --- */
+
+    /* 1. Màu chữ mặc định cho item trong menu con (Trắng sáng) */
+    .navbar-iqiyi .dropdown-menu li a {
+        color: #ddd !important; /* !important để thắng CSS .nav-right a */
+        font-size: 14px;
+        padding: 8px 20px;
+        display: block;
+        text-decoration: none;
+        background: transparent;
+        font-weight: normal;
+        white-space: nowrap; /* Giữ text trên 1 dòng */
+    }
+
+        /* 2. Màu khi di chuột vào item (Nền xám đậm - Chữ xanh) */
+        .navbar-iqiyi .dropdown-menu li a:hover {
+            background-color: #333 !important;
+            color: #00cc33 !important;
+        }
+
+    /* Hiệu ứng Animation (Đã fix lỗi @@) */
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<div class="navbar navbar-inverse navbar-fixed-top navbar-iqiyi">
+    <div class="iqiyi-container">
+
+        <div class="nav-left">
+            <a href="/" class="iqiyi-brand">Xem Phim Lậu</a>
+
+            @{
+                // Biến kiểm tra ngôn ngữ
+                bool isEnglish = Session["Lang"] as string == "en";
+            }
+
+        <ul class="iqiyi-menu">
+            <li>
+                <a href="/">
+                    @(isEnglish ? "Recommend" : "Đề xuất")
+                </a>
+            </li>
+
+            <li>
+                <a href="/Phim/DanhSach?idTheLoai=1">
+                    @(isEnglish ? "Action" : "Phim Hành Động")
+                </a>
+            </li>
+            <li>
+                <a href="/Phim/DanhSach?idTheLoai=2">
+                    @(isEnglish ? "Romance" : "Phim Tình Cảm")
+                </a>
+            </li>
+
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    @(isEnglish ? "More" : "Khác") <span class="caret"></span>
+                </a>
+                <ul class="dropdown-menu" style="background:#23252b; border:none; margin-top:10px;">
+                    @foreach (var genre in allGenres)
+                    {
+                        // Chỉ hiện những thể loại KHÁC ID 1 và 2
+                        if (genre.ID != 1 && genre.ID != 2)
+                        {
+                            <li>
+                                <a href="/Phim/DanhSach?idTheLoai=@genre.ID">
+                                    @if (isEnglish)
+                                    {
+                                        @TranslateGenre(genre.TenTheLoai)
+                                    }
+                                    else
+                                    {
+                                        @genre.TenTheLoai
+                                    }
+                                </a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </li>
+        </ul>
+        </div>
+
+        <div class="nav-center">
+            <form action="/Phim/TimKiem" method="get" style="width:100%; display:flex; justify-content:center;">
+                <div class="iqiyi-search-box">
+                    <input type="text" name="tuKhoa" placeholder="@(isEnglish ? "Search movie..." : "Tìm phim...")">
+                    <button type="submit"><i class="glyphicon glyphicon-search"></i></button>
+                </div>
+            </form>
+        </div>
+
+        <div class="nav-right">
+            <a href="/Phim/LichSu"><i class="glyphicon glyphicon-time"></i> @(isEnglish ? "History" : "Lịch sử")</a>
+
+            <div class="dropdown" style="display:inline-block;">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <i class="glyphicon glyphicon-globe"></i> @(isEnglish ? "English" : "Tiếng Việt")
+                </a>
+                <ul class="dropdown-menu" style="background:#23252b; right:0; left:auto; min-width:120px;">
+                    <li><a href="/Home/ChangeLanguage?lang=vi"><img src="https://flagcdn.com/20x15/vn.png" style="margin-right:5px;"> Tiếng Việt</a></li>
+                    <li><a href="/Home/ChangeLanguage?lang=en"><img src="https://flagcdn.com/20x15/us.png" style="margin-right:5px;"> English</a></li>
+                </ul>
+            </div>
+
+            @if (Session["TaiKhoan"] != null)
+            {
+                var user = Session["TaiKhoan"] as WebXemPhim.Models.NguoiDung;
+                <div class="dropdown" style="display:inline-block;">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=@user.HoTen&background=random" class="user-avatar"> @user.HoTen
+                    </a>
+                    <ul class="dropdown-menu" style="background:#23252b; right:0; left:auto;">
+                        <li><a href="/Phim/PhimYeuThich"><i class="glyphicon glyphicon-heart"></i> @(isEnglish ? "Favorites" : "Tủ phim yêu thích")</a></li>
+                        <li><a href="/Phim/LichSu"><i class="glyphicon glyphicon-time"></i> @(isEnglish ? "Watch History" : "Lịch sử xem")</a></li>
+                        <li class="divider" style="background-color:#444;"></li>
+                        <li><a href="/Auth/DangXuat">@(isEnglish ? "Logout" : "Đăng xuất")</a></li>
+                    </ul>
+                </div>
+            }
+            else if (Session["Admin"] != null)
+            {
+                var admin = Session["Admin"] as WebXemPhim.Models.QuanTriVien;
+                <div class="dropdown" style="display:inline-block;">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown" style="color: #d4af37; font-weight: bold;">
+                        <img src="https://ui-avatars.com/api/?name=@admin.HoTen&background=00CCFF&color=FFF" class="user-avatar"> @admin.HoTen (Admin)
+                    </a>
+                    <ul class="dropdown-menu" style="background:#23252b; right:0; left:auto;">
+                        <li><a href="/Admin/Home2"><i class="glyphicon glyphicon-dashboard"></i> Trang Quản Trị</a></li>
+                        <li class="divider" style="background-color:#444;"></li>
+                        <li><a href="/Auth/DangXuat">Đăng xuất</a></li>
+                    </ul>
+                </div>
+            }
+            else
+            {
+                <a href="/Auth/DangNhap"><i class="glyphicon glyphicon-user"></i> @(isEnglish ? "Login" : "Đăng nhập")</a>
+                <a href="/Auth/DangKy" class="btn-vip">VIP SALE</a>
+            }
+        </div>
+    </div>
+</div>

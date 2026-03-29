@@ -1,0 +1,54 @@
+﻿@model WebXemPhim.Models.TapPhim
+@{ ViewBag.Title = "Xóa Tập Phim"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container" style="margin-top:80px; margin-bottom:50px;">
+
+    <h2 class="text-uppercase" style="color:#d9534f; border-bottom:2px solid #d9534f; padding-bottom:10px;">
+        <i class="glyphicon glyphicon-trash"></i> XÁC NHẬN XÓA TẬP PHIM
+    </h2>
+
+    <div class="alert alert-danger" style="margin-top:20px; color:#a94442; background-color:#f2dede; border-color:#ebccd1;">
+        <strong>Cảnh báo!</strong> Bạn có chắc chắn muốn xóa tập phim **@Model.TenTap** không? Hành động này không thể hoàn tác.
+    </div>
+
+    <div class="row" style="background:#1a1c22; padding:30px; border-radius:10px; border:1px solid #d9534f; color:#ddd;">
+
+        <div class="col-md-12">
+            <h3 style="margin-top:0; color:#fff;">Tên Tập: <span style="color:#d9534f;">@Model.TenTap</span></h3>
+            <p style="font-size:16px;"><strong style="color:#bbb;">Thuộc Phim:</strong> @Model.Phim.TenPhim</p>
+            <hr style="border-color:#333;" />
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong style="color:#bbb;">Số Tập:</strong> @Model.SoTap</p>
+                    <p><strong style="color:#bbb;">Ngày Cập nhật:</strong> @(Model.NgayCapNhat.HasValue ? Model.NgayCapNhat.Value.ToShortDateString() : "N/A")</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong style="color:#bbb;">Link Server 1:</strong> <a href="@Model.LinkServer1" target="_blank" style="color:#5bc0de;">Xem Link</a></p>
+                    <p>
+                        <strong style="color:#bbb;">Link Server 2:</strong>
+                        @if (string.IsNullOrEmpty(Model.LinkServer2))
+                        {
+                            <span style="color:#777;">Không có</span>
+                        }
+                        else
+                        {
+                            <a href="@Model.LinkServer2" target="_blank" style="color:#5bc0de;">Xem Link</a>
+                        }
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top:30px;">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger btn-lg">
+                        <i class="glyphicon glyphicon-trash"></i> XÓA TẬP PHIM NÀY
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-default btn-lg" style="margin-left:10px;">Hủy bỏ</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

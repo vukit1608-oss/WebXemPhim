@@ -1,0 +1,372 @@
+﻿@model WebXemPhim.Models.HomeViewModel
+@{
+    ViewBag.Title = "Trang chủ";
+}
+
+<div class="slider-section" style="margin-bottom: 50px;">
+    @Html.Partial("_SliderPartial", Model.PhimDeCu)
+</div>
+
+<div class="container-fluid" style="padding: 0 40px;">
+    @RenderMovieSection("ĐỀ XUẤT CHO BẠN", Model.PhimHay)
+    @RenderMovieSection("PHIM MỚI CẬP NHẬT", Model.PhimMoiCapNhat)
+    @RenderMovieSection("PHIM LẺ HOT", Model.PhimLeHot)
+    @RenderMovieSection("PHIM BỘ ĂN KHÁCH", Model.PhimBoHot)
+</div>
+
+@helper RenderMovieSection(string title, List<WebXemPhim.Models.Phim> movies)
+{
+    if (movies != null && movies.Count > 0)
+    {
+        string carouselId = "carousel-" + Guid.NewGuid().ToString();
+        int itemsPerSlide = 6;
+        int slideCount = (int)Math.Ceiling((double)movies.Count / itemsPerSlide);
+
+        <div class="movie-section" style="margin-bottom: 40px; position: relative;">
+            <div class="row" style="margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+                <div class="col-md-10">
+                    <h3 style="color:#fff; font-weight:bold; font-size: 24px; display: flex; align-items: center; margin: 0;">
+                        <span style="background-color: #00cc33; width: 4px; height: 24px; display: inline-block; margin-right: 10px; border-radius: 2px;"></span>
+                        @title
+                    </h3>
+                </div>
+                <div class="col-md-2 text-right">
+                    <a href="javascript:void(0);" data-target="#@carouselId" role="button" data-slide="prev" class="nav-btn"><i class="glyphicon glyphicon-chevron-left"></i></a>
+                    <a href="javascript:void(0);" data-target="#@carouselId" role="button" data-slide="next" class="nav-btn"><i class="glyphicon glyphicon-chevron-right"></i></a>
+                </div>
+            </div>
+
+            <div id="@carouselId" class="carousel slide" data-ride="carousel" data-interval="false">
+                <div class="carousel-inner" style="overflow: visible;">
+                    @for (int i = 0; i < slideCount; i++)
+                    {
+                        var moviesInSlide = movies.Skip(i * itemsPerSlide).Take(itemsPerSlide).ToList();
+                        <div class="item @(i == 0 ? "active" : "")">
+                            <div class="row">
+                                @foreach (var item in moviesInSlide)
+                                {
+                                    <div class="col-lg-2 col-md-2 col-sm-4 col-xs-6">
+                                        <div class="movie-card">
+                                            <a href="/Phim/XemPhim?id=@item.ID" style="text-decoration: none; display: block; position: relative;">
+
+                                                <div class="movie-card-image-wrapper">
+                                                    <img src="@Url.Content("~/Images1/" + item.AnhPoster)" class="poster-img" />
+
+                                                    <div class="movie-card-overlay">
+                                                        <div class="play-btn-container">
+                                                            <i class="glyphicon glyphicon-play-circle"></i>
+                                                        </div>
+
+                                                        <div class="overlay-details">
+
+                                                            <div class="overlay-actions">
+                                                                <div class="btn-action-circle play">
+                                                                    <i class="glyphicon glyphicon-play"></i>
+                                                                </div>
+
+                                                                <div class="btn-action-circle add btn-add-fav" data-id="@item.ID">
+                                                                    <i class="glyphicon glyphicon-plus"></i>
+                                                                </div>
+                                                            </div>
+
+                                                            <h4 class="overlay-title">@item.TenPhim</h4>
+
+                                                            <div class="overlay-meta">
+                                                                <span class="star-rating" style="color: #00cc33; font-weight: bold;">
+                                                                    <i class="glyphicon glyphicon-star"></i> @item.DiemDanhGia
+                                                                </span>
+                                                                <span class="meta-separator">|</span>
+                                                                <span>@item.NamSanXuat</span>
+                                                                <span class="meta-separator">|</span>
+                                                                <span>@item.ThoiLuong phút</span>
+                                                            </div>
+
+                                                            <div class="overlay-genres">
+                                                                @if (item.TheLoai != null && item.TheLoai.Count > 0)
+                                                                {
+                                                                    // Lấy tối đa 3 thể loại đầu tiên
+                                                                    var genres = item.TheLoai.Take(3).ToList();
+                                                                    for (int g = 0; g < genres.Count; g++)
+                                                                    {
+                                                                        <span>@genres[g].TenTheLoai</span>
+
+                                                                        // Nếu chưa phải phần tử cuối cùng thì thêm dấu chấm
+                                                                        if (g < genres.Count - 1)
+                                                                        {
+                                                                            <span class="dot">•</span>
+                                                                        }
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span>Đang cập nhật</span>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="movie-info-basic">
+                                                    <div class="movie-title">@item.TenPhim</div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<style>
+    /* CSS GIỮ NGUYÊN NHƯ CŨ */
+    .movie-card {
+        position: relative;
+        margin-bottom: 20px;
+        z-index: 1;
+        transition: z-index 0.3s ease;
+    }
+
+        .movie-card:hover {
+            z-index: 10;
+        }
+
+    .movie-card-image-wrapper {
+        position: relative;
+        border-radius: 6px;
+        overflow: hidden;
+        aspect-ratio: 2/3;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .poster-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.9);
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
+        z-index: 1;
+    }
+
+    .movie-card:hover .poster-img {
+        transform: scale(1.1);
+        filter: brightness(1.15);
+    }
+
+    .movie-card-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.7) 60%, rgba(0,0,0,0.2) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 15px;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .movie-card:hover .movie-card-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .play-btn-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.5);
+        font-size: 50px;
+        color: rgba(255,255,255,0.9);
+        text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        pointer-events: none;
+    }
+
+    .movie-card:hover .play-btn-container {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    .overlay-details {
+        transform: translateY(20px);
+        transition: transform 0.4s ease-out;
+    }
+
+    .movie-card:hover .overlay-details {
+        transform: translateY(0);
+    }
+
+    .overlay-actions {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease 0.1s;
+    }
+
+    .movie-card:hover .overlay-actions {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .btn-action-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.6);
+        background: rgba(0,0,0,0.4);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 14px;
+        z-index: 100;
+    }
+
+        .btn-action-circle.play {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-action-circle:hover {
+            background: #00cc33;
+            border-color: #00cc33;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .btn-action-circle.play:hover {
+            background: #00cc33;
+            color: #000;
+        }
+
+    .overlay-title {
+        color: #fff;
+        font-size: 15px;
+        font-weight: bold;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    .overlay-meta {
+        font-size: 11px;
+        color: #eee;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+    .meta-separator {
+        color: #aaa;
+        font-size: 10px;
+    }
+
+    .overlay-genres {
+        font-size: 11px;
+        color: #ccc;
+    }
+
+        .overlay-genres .dot {
+            color: #00cc33;
+            margin: 0 4px;
+            font-size: 14px;
+            line-height: 1;
+        }
+
+    .movie-info-basic {
+        margin-top: 10px;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .movie-title {
+        font-size: 14px;
+        color: #ddd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .movie-card:hover .movie-info-basic {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    .nav-btn {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        line-height: 30px;
+        text-align: center;
+        background-color: #333;
+        color: #fff;
+        border: 1px solid #444;
+        border-radius: 4px;
+        margin-left: 5px;
+        cursor: pointer;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+    }
+
+        .nav-btn:hover {
+            background-color: #00cc33;
+            border-color: #00cc33;
+        }
+</style>
+
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Bắt sự kiện click vào nút .btn-add-fav (Nút này nằm trong _SliderPartial)
+            $('body').on('click', '.btn-add-fav', function (e) {
+                e.preventDefault();
+
+                var btn = $(this);
+                var id = btn.data('id');
+
+                $.ajax({
+                    url: '/Phim/ThemYeuThich',
+                    type: 'POST',
+                    data: { idPhim: id },
+                    success: function (res) {
+                        if (res.success) {
+                            alert(res.message);
+                            btn.removeClass('btn-default').addClass('btn-success');
+                            btn.html('<i class="glyphicon glyphicon-ok"></i> Đã thêm');
+                            btn.prop('disabled', true);
+                        } else {
+                            alert(res.message);
+                            if (res.message.includes("đăng nhập")) {
+                                window.location.href = "/Auth/DangNhap";
+                            }
+                        }
+                    },
+                    error: function () {
+                        alert('Lỗi kết nối server.');
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="WebXemPhimModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BinhLuan">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NoiDung" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DiemVote" Type="int" />
+          <Property Name="NgayDang" Type="datetime" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="PhimID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LichSuXem">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="PhimID" Type="int" Nullable="false" />
+          <Property Name="TapPhimID" Type="int" />
+          <Property Name="ThoiGianXem" Type="datetime" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenDangNhap" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MatKhau" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="SoDienThoai" Type="varchar" MaxLength="15" />
+          <Property Name="NgaySinh" Type="date" />
+          <Property Name="TrangThai" Type="bit" />
+        </EntityType>
+        <EntityType Name="Phim">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenPhim" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="TenGoc" Type="nvarchar" MaxLength="255" />
+          <Property Name="MoTa" Type="ntext" />
+          <Property Name="DaoDien" Type="nvarchar" MaxLength="100" />
+          <Property Name="DienVien" Type="ntext" />
+          <Property Name="NamSanXuat" Type="int" />
+          <Property Name="ThoiLuong" Type="int" />
+          <Property Name="LuotXem" Type="bigint" />
+          <Property Name="DiemDanhGia" Type="float" />
+          <Property Name="AnhPoster" Type="varchar(max)" />
+          <Property Name="TrailerURL" Type="varchar(max)" />
+          <Property Name="TrangThai" Type="bit" />
+          <Property Name="LaPhimDeCu" Type="bit" />
+          <Property Name="QuocGiaID" Type="int" />
+          <Property Name="AnhSlider" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="Phim_TheLoai">
+          <Key>
+            <PropertyRef Name="PhimID" />
+            <PropertyRef Name="TheLoaiID" />
+          </Key>
+          <Property Name="PhimID" Type="int" Nullable="false" />
+          <Property Name="TheLoaiID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Phim_YeuThich">
+          <Key>
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="PhimID" />
+          </Key>
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="PhimID" Type="int" Nullable="false" />
+          <Property Name="NgayThem" Type="datetime" />
+        </EntityType>
+        <EntityType Name="QuanTriVien">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TaiKhoan" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MatKhau" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+          <Property Name="QuyenHan" Type="int" />
+        </EntityType>
+        <EntityType Name="QuocGia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaQuocGia" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenQuocGia" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TapPhim">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenTap" Type="nvarchar" MaxLength="100" />
+          <Property Name="SoTap" Type="int" Nullable="false" />
+          <Property Name="LinkServer1" Type="varchar(max)" Nullable="false" />
+          <Property Name="LinkServer2" Type="varchar(max)" />
+          <Property Name="NgayCapNhat" Type="datetime" />
+          <Property Name="PhimID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TheLoai">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenTheLoai" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__BinhLuan__PhimID__2A4B4B5E">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BinhLuan" Type="Self.BinhLuan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BinhLuan">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BinhLuan__UserID__29572725">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="BinhLuan" Type="Self.BinhLuan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BinhLuan">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__PhimI__37A5467C">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__TapPh__38996AB5">
+          <End Role="TapPhim" Type="Self.TapPhim" Multiplicity="0..1" />
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TapPhim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="TapPhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__UserI__36B12243">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim__QuocGiaID__20C1E124">
+          <End Role="QuocGia" Type="Self.QuocGia" Multiplicity="0..1" />
+          <End Role="Phim" Type="Self.Phim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QuocGia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim">
+              <PropertyRef Name="QuocGiaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_TheL__PhimI__31EC6D26">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_TheLoai" Type="Self.Phim_TheLoai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_TheLoai">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_TheL__TheLo__32E0915F">
+          <End Role="TheLoai" Type="Self.TheLoai" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_TheLoai" Type="Self.Phim_TheLoai" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TheLoai">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_TheLoai">
+              <PropertyRef Name="TheLoaiID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_YeuT__PhimI__2F10007B">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_YeuThich" Type="Self.Phim_YeuThich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_YeuThich">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_YeuT__UserI__2E1BDC42">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_YeuThich" Type="Self.Phim_YeuThich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_YeuThich">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TapPhim__PhimID__24927208">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TapPhim" Type="Self.TapPhim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TapPhim">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WebXemPhimModelStoreContainer">
+          <EntitySet Name="BinhLuan" EntityType="Self.BinhLuan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichSuXem" EntityType="Self.LichSuXem" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Phim" EntityType="Self.Phim" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Phim_TheLoai" EntityType="Self.Phim_TheLoai" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Phim_YeuThich" EntityType="Self.Phim_YeuThich" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QuanTriVien" EntityType="Self.QuanTriVien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="QuocGia" EntityType="Self.QuocGia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TapPhim" EntityType="Self.TapPhim" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TheLoai" EntityType="Self.TheLoai" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__BinhLuan__PhimID__2A4B4B5E" Association="Self.FK__BinhLuan__PhimID__2A4B4B5E">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="BinhLuan" EntitySet="BinhLuan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BinhLuan__UserID__29572725" Association="Self.FK__BinhLuan__UserID__29572725">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="BinhLuan" EntitySet="BinhLuan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__PhimI__37A5467C" Association="Self.FK__LichSuXem__PhimI__37A5467C">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__TapPh__38996AB5" Association="Self.FK__LichSuXem__TapPh__38996AB5">
+            <End Role="TapPhim" EntitySet="TapPhim" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__UserI__36B12243" Association="Self.FK__LichSuXem__UserI__36B12243">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim__QuocGiaID__20C1E124" Association="Self.FK__Phim__QuocGiaID__20C1E124">
+            <End Role="QuocGia" EntitySet="QuocGia" />
+            <End Role="Phim" EntitySet="Phim" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_TheL__PhimI__31EC6D26" Association="Self.FK__Phim_TheL__PhimI__31EC6D26">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="Phim_TheLoai" EntitySet="Phim_TheLoai" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_TheL__TheLo__32E0915F" Association="Self.FK__Phim_TheL__TheLo__32E0915F">
+            <End Role="TheLoai" EntitySet="TheLoai" />
+            <End Role="Phim_TheLoai" EntitySet="Phim_TheLoai" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_YeuT__PhimI__2F10007B" Association="Self.FK__Phim_YeuT__PhimI__2F10007B">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="Phim_YeuThich" EntitySet="Phim_YeuThich" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_YeuT__UserI__2E1BDC42" Association="Self.FK__Phim_YeuT__UserI__2E1BDC42">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="Phim_YeuThich" EntitySet="Phim_YeuThich" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TapPhim__PhimID__24927208" Association="Self.FK__TapPhim__PhimID__24927208">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="TapPhim" EntitySet="TapPhim" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WebXemPhimModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BinhLuan">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NoiDung" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="DiemVote" Type="Int32" />
+          <Property Name="NgayDang" Type="DateTime" Precision="3" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="PhimID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Phim" Relationship="Self.FK__BinhLuan__PhimID__2A4B4B5E" FromRole="BinhLuan" ToRole="Phim" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK__BinhLuan__UserID__29572725" FromRole="BinhLuan" ToRole="NguoiDung" />
+        </EntityType>
+        <EntityType Name="LichSuXem">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="PhimID" Type="Int32" Nullable="false" />
+          <Property Name="TapPhimID" Type="Int32" />
+          <Property Name="ThoiGianXem" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Phim" Relationship="Self.FK__LichSuXem__PhimI__37A5467C" FromRole="LichSuXem" ToRole="Phim" />
+          <NavigationProperty Name="TapPhim" Relationship="Self.FK__LichSuXem__TapPh__38996AB5" FromRole="LichSuXem" ToRole="TapPhim" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK__LichSuXem__UserI__36B12243" FromRole="LichSuXem" ToRole="NguoiDung" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenDangNhap" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+          <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+          <Property Name="TrangThai" Type="Boolean" />
+          <NavigationProperty Name="BinhLuan" Relationship="Self.FK__BinhLuan__UserID__29572725" FromRole="NguoiDung" ToRole="BinhLuan" />
+          <NavigationProperty Name="LichSuXem" Relationship="Self.FK__LichSuXem__UserI__36B12243" FromRole="NguoiDung" ToRole="LichSuXem" />
+          <NavigationProperty Name="Phim_YeuThich" Relationship="Self.FK__Phim_YeuT__UserI__2E1BDC42" FromRole="NguoiDung" ToRole="Phim_YeuThich" />
+        </EntityType>
+        <EntityType Name="Phim">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenPhim" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TenGoc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DaoDien" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DienVien" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NamSanXuat" Type="Int32" />
+          <Property Name="ThoiLuong" Type="Int32" />
+          <Property Name="LuotXem" Type="Int64" />
+          <Property Name="DiemDanhGia" Type="Double" />
+          <Property Name="AnhPoster" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="TrailerURL" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="TrangThai" Type="Boolean" />
+          <Property Name="LaPhimDeCu" Type="Boolean" />
+          <Property Name="QuocGiaID" Type="Int32" />
+          <NavigationProperty Name="BinhLuan" Relationship="Self.FK__BinhLuan__PhimID__2A4B4B5E" FromRole="Phim" ToRole="BinhLuan" />
+          <NavigationProperty Name="LichSuXem" Relationship="Self.FK__LichSuXem__PhimI__37A5467C" FromRole="Phim" ToRole="LichSuXem" />
+          <NavigationProperty Name="QuocGia" Relationship="Self.FK__Phim__QuocGiaID__20C1E124" FromRole="Phim" ToRole="QuocGia" />
+          <NavigationProperty Name="Phim_YeuThich" Relationship="Self.FK__Phim_YeuT__PhimI__2F10007B" FromRole="Phim" ToRole="Phim_YeuThich" />
+          <NavigationProperty Name="TapPhim" Relationship="Self.FK__TapPhim__PhimID__24927208" FromRole="Phim" ToRole="TapPhim" />
+          <NavigationProperty Name="TheLoai" Relationship="Self.Phim_TheLoai" FromRole="Phim" ToRole="TheLoai" />
+          <Property Name="AnhSlider" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Phim_YeuThich">
+          <Key>
+            <PropertyRef Name="UserID" />
+            <PropertyRef Name="PhimID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="PhimID" Type="Int32" Nullable="false" />
+          <Property Name="NgayThem" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="NguoiDung" Relationship="Self.FK__Phim_YeuT__UserI__2E1BDC42" FromRole="Phim_YeuThich" ToRole="NguoiDung" />
+          <NavigationProperty Name="Phim" Relationship="Self.FK__Phim_YeuT__PhimI__2F10007B" FromRole="Phim_YeuThich" ToRole="Phim" />
+        </EntityType>
+        <EntityType Name="QuanTriVien">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TaiKhoan" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="QuyenHan" Type="Int32" />
+        </EntityType>
+        <EntityType Name="QuocGia">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaQuocGia" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenQuocGia" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Phim" Relationship="Self.FK__Phim__QuocGiaID__20C1E124" FromRole="QuocGia" ToRole="Phim" />
+        </EntityType>
+        <EntityType Name="TapPhim">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTap" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SoTap" Type="Int32" Nullable="false" />
+          <Property Name="LinkServer1" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="LinkServer2" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="NgayCapNhat" Type="DateTime" Precision="3" />
+          <Property Name="PhimID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="LichSuXem" Relationship="Self.FK__LichSuXem__TapPh__38996AB5" FromRole="TapPhim" ToRole="LichSuXem" />
+          <NavigationProperty Name="Phim" Relationship="Self.FK__TapPhim__PhimID__24927208" FromRole="TapPhim" ToRole="Phim" />
+        </EntityType>
+        <EntityType Name="TheLoai">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTheLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Phim" Relationship="Self.Phim_TheLoai" FromRole="TheLoai" ToRole="Phim" />
+        </EntityType>
+        <Association Name="FK__BinhLuan__PhimID__2A4B4B5E">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="BinhLuan" Type="Self.BinhLuan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BinhLuan">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__BinhLuan__UserID__29572725">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1" />
+          <End Role="BinhLuan" Type="Self.BinhLuan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="BinhLuan">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__PhimI__37A5467C">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__TapPh__38996AB5">
+          <End Role="TapPhim" Type="Self.TapPhim" Multiplicity="0..1" />
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TapPhim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="TapPhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LichSuXem__UserI__36B12243">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="LichSuXem" Type="Self.LichSuXem" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="LichSuXem">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_YeuT__UserI__2E1BDC42">
+          <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_YeuThich" Type="Self.Phim_YeuThich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="NguoiDung">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_YeuThich">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim__QuocGiaID__20C1E124">
+          <End Role="QuocGia" Type="Self.QuocGia" Multiplicity="0..1" />
+          <End Role="Phim" Type="Self.Phim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="QuocGia">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim">
+              <PropertyRef Name="QuocGiaID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Phim_YeuT__PhimI__2F10007B">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Phim_YeuThich" Type="Self.Phim_YeuThich" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Phim_YeuThich">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TapPhim__PhimID__24927208">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="TapPhim" Type="Self.TapPhim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Phim">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TapPhim">
+              <PropertyRef Name="PhimID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Phim_TheLoai">
+          <End Role="Phim" Type="Self.Phim" Multiplicity="*" />
+          <End Role="TheLoai" Type="Self.TheLoai" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="WebXemPhimEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BinhLuan" EntityType="Self.BinhLuan" />
+          <EntitySet Name="LichSuXem" EntityType="Self.LichSuXem" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" />
+          <EntitySet Name="Phim" EntityType="Self.Phim" />
+          <EntitySet Name="Phim_YeuThich" EntityType="Self.Phim_YeuThich" />
+          <EntitySet Name="QuanTriVien" EntityType="Self.QuanTriVien" />
+          <EntitySet Name="QuocGia" EntityType="Self.QuocGia" />
+          <EntitySet Name="TapPhim" EntityType="Self.TapPhim" />
+          <EntitySet Name="TheLoai" EntityType="Self.TheLoai" />
+          <AssociationSet Name="FK__BinhLuan__PhimID__2A4B4B5E" Association="Self.FK__BinhLuan__PhimID__2A4B4B5E">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="BinhLuan" EntitySet="BinhLuan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__BinhLuan__UserID__29572725" Association="Self.FK__BinhLuan__UserID__29572725">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="BinhLuan" EntitySet="BinhLuan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__PhimI__37A5467C" Association="Self.FK__LichSuXem__PhimI__37A5467C">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__TapPh__38996AB5" Association="Self.FK__LichSuXem__TapPh__38996AB5">
+            <End Role="TapPhim" EntitySet="TapPhim" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LichSuXem__UserI__36B12243" Association="Self.FK__LichSuXem__UserI__36B12243">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="LichSuXem" EntitySet="LichSuXem" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_YeuT__UserI__2E1BDC42" Association="Self.FK__Phim_YeuT__UserI__2E1BDC42">
+            <End Role="NguoiDung" EntitySet="NguoiDung" />
+            <End Role="Phim_YeuThich" EntitySet="Phim_YeuThich" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim__QuocGiaID__20C1E124" Association="Self.FK__Phim__QuocGiaID__20C1E124">
+            <End Role="QuocGia" EntitySet="QuocGia" />
+            <End Role="Phim" EntitySet="Phim" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Phim_YeuT__PhimI__2F10007B" Association="Self.FK__Phim_YeuT__PhimI__2F10007B">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="Phim_YeuThich" EntitySet="Phim_YeuThich" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TapPhim__PhimID__24927208" Association="Self.FK__TapPhim__PhimID__24927208">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="TapPhim" EntitySet="TapPhim" />
+          </AssociationSet>
+          <AssociationSet Name="Phim_TheLoai" Association="Self.Phim_TheLoai">
+            <End Role="Phim" EntitySet="Phim" />
+            <End Role="TheLoai" EntitySet="TheLoai" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="WebXemPhimModelStoreContainer" CdmEntityContainer="WebXemPhimEntities">
+          <EntitySetMapping Name="BinhLuan">
+            <EntityTypeMapping TypeName="WebXemPhimModel.BinhLuan">
+              <MappingFragment StoreEntitySet="BinhLuan">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NoiDung" ColumnName="NoiDung" />
+                <ScalarProperty Name="DiemVote" ColumnName="DiemVote" />
+                <ScalarProperty Name="NgayDang" ColumnName="NgayDang" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="PhimID" ColumnName="PhimID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LichSuXem">
+            <EntityTypeMapping TypeName="WebXemPhimModel.LichSuXem">
+              <MappingFragment StoreEntitySet="LichSuXem">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="PhimID" ColumnName="PhimID" />
+                <ScalarProperty Name="TapPhimID" ColumnName="TapPhimID" />
+                <ScalarProperty Name="ThoiGianXem" ColumnName="ThoiGianXem" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NguoiDung">
+            <EntityTypeMapping TypeName="WebXemPhimModel.NguoiDung">
+              <MappingFragment StoreEntitySet="NguoiDung">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Phim">
+            <EntityTypeMapping TypeName="WebXemPhimModel.Phim">
+              <MappingFragment StoreEntitySet="Phim">
+                <ScalarProperty Name="AnhSlider" ColumnName="AnhSlider" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TenPhim" ColumnName="TenPhim" />
+                <ScalarProperty Name="TenGoc" ColumnName="TenGoc" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="DaoDien" ColumnName="DaoDien" />
+                <ScalarProperty Name="DienVien" ColumnName="DienVien" />
+                <ScalarProperty Name="NamSanXuat" ColumnName="NamSanXuat" />
+                <ScalarProperty Name="ThoiLuong" ColumnName="ThoiLuong" />
+                <ScalarProperty Name="LuotXem" ColumnName="LuotXem" />
+                <ScalarProperty Name="DiemDanhGia" ColumnName="DiemDanhGia" />
+                <ScalarProperty Name="AnhPoster" ColumnName="AnhPoster" />
+                <ScalarProperty Name="TrailerURL" ColumnName="TrailerURL" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="LaPhimDeCu" ColumnName="LaPhimDeCu" />
+                <ScalarProperty Name="QuocGiaID" ColumnName="QuocGiaID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Phim_YeuThich">
+            <EntityTypeMapping TypeName="WebXemPhimModel.Phim_YeuThich">
+              <MappingFragment StoreEntitySet="Phim_YeuThich">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="PhimID" ColumnName="PhimID" />
+                <ScalarProperty Name="NgayThem" ColumnName="NgayThem" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QuanTriVien">
+            <EntityTypeMapping TypeName="WebXemPhimModel.QuanTriVien">
+              <MappingFragment StoreEntitySet="QuanTriVien">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TaiKhoan" ColumnName="TaiKhoan" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="QuyenHan" ColumnName="QuyenHan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="QuocGia">
+            <EntityTypeMapping TypeName="WebXemPhimModel.QuocGia">
+              <MappingFragment StoreEntitySet="QuocGia">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MaQuocGia" ColumnName="MaQuocGia" />
+                <ScalarProperty Name="TenQuocGia" ColumnName="TenQuocGia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TapPhim">
+            <EntityTypeMapping TypeName="WebXemPhimModel.TapPhim">
+              <MappingFragment StoreEntitySet="TapPhim">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TenTap" ColumnName="TenTap" />
+                <ScalarProperty Name="SoTap" ColumnName="SoTap" />
+                <ScalarProperty Name="LinkServer1" ColumnName="LinkServer1" />
+                <ScalarProperty Name="LinkServer2" ColumnName="LinkServer2" />
+                <ScalarProperty Name="NgayCapNhat" ColumnName="NgayCapNhat" />
+                <ScalarProperty Name="PhimID" ColumnName="PhimID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TheLoai">
+            <EntityTypeMapping TypeName="WebXemPhimModel.TheLoai">
+              <MappingFragment StoreEntitySet="TheLoai">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TenTheLoai" ColumnName="TenTheLoai" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Phim_TheLoai" TypeName="WebXemPhimModel.Phim_TheLoai" StoreEntitySet="Phim_TheLoai">
+            <EndProperty Name="Phim">
+              <ScalarProperty Name="ID" ColumnName="PhimID" />
+            </EndProperty>
+            <EndProperty Name="TheLoai">
+              <ScalarProperty Name="ID" ColumnName="TheLoaiID" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

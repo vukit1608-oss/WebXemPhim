@@ -1,0 +1,115 @@
+﻿@{
+    ViewBag.Title = "Giới thiệu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS RIÊNG CHO TRANG GIỚI THIỆU */
+    .intro-container {
+        background-color: #111319;
+        color: #ddd;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 50px 0;
+        line-height: 1.8;
+        min-height: 800px;
+    }
+
+    .intro-header {
+        color: #00cc33; /* Màu xanh thương hiệu */
+        font-size: 36px;
+        font-weight: 900;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+    }
+
+    .intro-sub-header {
+        color: #fff;
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+        .intro-sub-header::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 25px;
+            background-color: #00cc33;
+            margin-right: 15px;
+            border-radius: 2px;
+        }
+
+    .intro-text {
+        font-size: 15px;
+        color: #bbb;
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    .highlight-text {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    /* Khung Disclaimer (Miễn trừ trách nhiệm) */
+    .disclaimer-box {
+        background: #2a2d36;
+        padding: 20px;
+        border-radius: 6px;
+        border-left: 5px solid #d9534f; /* Màu đỏ cảnh báo */
+        margin-top: 30px;
+        font-size: 14px;
+        color: #ccc;
+    }
+</style>
+
+<div class="intro-container">
+    <div class="container">
+
+        <h1 class="intro-header">Về Xem Phim Lậu</h1>
+        <p class="intro-text">
+            <strong>Xem Phim Lậu</strong> là website xem phim trực tuyến miễn phí chất lượng cao hàng đầu hiện nay. Chúng tôi được lập ra với sứ mệnh mang cả rạp chiếu phim về ngôi nhà của bạn, giúp bạn giải trí sau những giờ học tập và làm việc căng thẳng mà không tốn một xu.
+        </p>
+        <p class="intro-text">
+            Với giao diện thân thiện (Dark Mode), tốc độ tải trang thần tốc và kho phim khổng lồ, <strong>Xem Phim Lậu</strong> cam kết mang lại trải nghiệm điện ảnh mượt mà nhất, nói không với giật lag.
+        </p>
+
+        <h2 class="intro-sub-header">Tại sao bạn nên chọn chúng tôi?</h2>
+        <ul style="color: #bbb; font-size: 15px; margin-left: 20px; line-height: 2;">
+            <li><strong style="color:#00cc33">Miễn phí trọn đời:</strong> Không cần thẻ tín dụng, không thu phí ẩn.</li>
+            <li><strong style="color:#00cc33">Cập nhật siêu tốc:</strong> Phim mới ra rạp, phim bộ hot trend được cập nhật liên tục hàng giờ.</li>
+            <li><strong style="color:#00cc33">Chất lượng Full HD - 4K:</strong> Hình ảnh sắc nét, âm thanh sống động.</li>
+            <li><strong style="color:#00cc33">Vietsub & Thuyết minh chuẩn:</strong> Đội ngũ dịch thuật "có tâm", sát nghĩa và bắt trend.</li>
+            <li><strong style="color:#00cc33">Server ổn định:</strong> Hệ thống server dự phòng mạnh mẽ, cân mọi đường truyền.</li>
+        </ul>
+
+        <h2 class="intro-sub-header">Kho tàng nội dung</h2>
+        <p class="intro-text">
+            Chúng tôi tổng hợp đa dạng các thể loại phim để phục vụ mọi lứa tuổi và sở thích:
+        </p>
+        <div class="row text-center" style="margin-top: 20px;">
+            <div class="col-md-3 col-xs-6"><button class="btn btn-default btn-block">Phim Bom Tấn Mỹ</button></div>
+            <div class="col-md-3 col-xs-6"><button class="btn btn-default btn-block">Phim Tình Cảm Hàn</button></div>
+            <div class="col-md-3 col-xs-6"><button class="btn btn-default btn-block">Anime Nhật Bản</button></div>
+            <div class="col-md-3 col-xs-6"><button class="btn btn-default btn-block">Phim Kiếm Hiệp Trung</button></div>
+        </div>
+
+        <h2 class="intro-sub-header">Miễn trừ trách nhiệm (DMCA)</h2>
+        <div class="disclaimer-box">
+            <p><strong>Lưu ý:</strong></p>
+            <p>
+                Tất cả nội dung trên website này đều được sưu tầm từ các nguồn công khai trên Internet (Google, Dailymotion, YouTube...). Chúng tôi không trực tiếp lưu trữ hay upload bất kỳ file video nào trên máy chủ của mình.
+            </p>
+            <p>
+                Nếu bạn là chủ sở hữu bản quyền và muốn khiếu nại, vui lòng liên hệ với chúng tôi qua email:
+                <span style="color:#fff;">copyright@xemphimlau.vip</span>. Chúng tôi sẽ xem xét và gỡ bỏ nội dung trong vòng 24h.
+            </p>
+        </div>
+
+    </div>
+</div>

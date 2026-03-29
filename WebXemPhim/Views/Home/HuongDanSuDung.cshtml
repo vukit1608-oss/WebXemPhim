@@ -1,0 +1,243 @@
+﻿@{
+    ViewBag.Title = "Hướng dẫn sử dụng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS GIỮ NGUYÊN NHƯ CŨ */
+    .guide-container {
+        background-color: #111319;
+        color: #ddd;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 50px 0;
+        min-height: 800px;
+    }
+
+    .guide-header h1 {
+        color: #00cc33;
+        font-size: 32px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .guide-intro {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 15px;
+        color: #ccc;
+    }
+
+    /* Accordion Style */
+    .accordion-item {
+        background: #1a1c22;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid #333;
+    }
+
+    .accordion-button {
+        width: 100%;
+        background: #23252b;
+        border: none;
+        color: #fff;
+        padding: 15px 25px;
+        text-align: left;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+    }
+
+        .accordion-button:hover {
+            background: #2c2f36;
+            color: #00cc33;
+        }
+
+        .accordion-button::after {
+            content: '+';
+            font-size: 24px;
+            color: #00cc33;
+        }
+
+        .accordion-button.active::after {
+            content: '-';
+            color: #fff;
+        }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background-color: #1a1c22;
+        padding: 0 25px;
+        border-top: 1px solid #333;
+    }
+
+    .content-inner {
+        padding: 20px 0;
+        line-height: 1.8;
+        color: #bbb;
+    }
+
+        .content-inner strong {
+            color: #fff;
+        }
+
+        .content-inner ul {
+            padding-left: 20px;
+        }
+
+        .content-inner li {
+            margin-bottom: 10px;
+        }
+</style>
+
+<div class="guide-container">
+    <div class="container">
+
+        <div class="guide-header">
+            <h1>HƯỚNG DẪN SỬ DỤNG</h1>
+            <p class="guide-intro">Trung tâm trợ giúp Xem Phim Lậu. Tại đây bạn có thể tìm thấy giải pháp cho các vấn đề thường gặp.</p>
+        </div>
+
+        <div class="accordion-list" style="max-width: 900px; margin: 0 auto;">
+
+            <h3 style="color:#fff; margin: 30px 0 15px 0; border-left:4px solid #00cc33; padding-left:10px;">1. QUẢN LÝ TÀI KHOẢN</h3>
+
+            <div class="accordion-item">
+                <button class="accordion-button">1.1. Cách đăng ký tài khoản thành viên</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Để đăng ký tài khoản, bạn vui lòng thực hiện theo các bước sau:</p>
+                        <ul>
+                            <li><strong>Bước 1:</strong> Nhấn vào nút "Đăng nhập" ở góc phải màn hình, chọn "Đăng ký ngay".</li>
+                            <li><strong>Bước 2:</strong> Nhập Tên đăng nhập (viết liền không dấu), Mật khẩu và Email.</li>
+                            <li><strong>Bước 3:</strong> Nhấn nút "Đăng ký". Hệ thống sẽ tự động đăng nhập cho bạn.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">1.2. Quên mật khẩu/Đổi mật khẩu</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Hiện tại tính năng tự động lấy lại mật khẩu qua email đang được bảo trì. Nếu bạn quên mật khẩu, vui lòng:</p>
+                        <p>- Gửi email đến <strong>support@xemphimlau.vip</strong> với nội dung: "Yêu cầu cấp lại mật khẩu cho tài khoản [Tên_của_bạn]".</p>
+                        <p>- Chúng tôi sẽ xác minh và gửi mật khẩu mới trong vòng 24h.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color:#fff; margin: 30px 0 15px 0; border-left:4px solid #00cc33; padding-left:10px;">2. XEM NỘI DUNG TRÊN WEBSITE</h3>
+
+            <div class="accordion-item">
+                <button class="accordion-button">2.1. Cách tìm kiếm phim</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Bạn có thể tìm phim bằng 2 cách:</p>
+                        <ul>
+                            <li><strong>Tìm nhanh:</strong> Nhập tên phim (Tiếng Việt hoặc Tiếng Anh) vào ô tìm kiếm trên thanh menu.</li>
+                            <li><strong>Lọc phim:</strong> Sử dụng menu "Phim Bộ", "Phim Lẻ" hoặc "Khác" để lọc theo Thể loại (Hành động, Tình cảm...) hoặc Quốc gia.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">2.2. Cách xem phim và chọn tập</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>- Nhấn vào Poster phim để vào trang xem.</p>
+                        <p>- Trình phát video (Player) nằm ngay đầu trang. Nhấn nút <strong>Play</strong> để bắt đầu xem.</p>
+                        <p>- Đối với phim bộ, danh sách các tập sẽ hiển thị bên dưới hoặc bên phải Player. Nhấn vào số tập bạn muốn xem.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">2.3. Cách điều chỉnh âm thanh/phụ đề</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>- <strong>Âm thanh:</strong> Sử dụng thanh trượt volume trên trình phát video.</p>
+                        <p>- <strong>Phụ đề:</strong> Hầu hết phim đã được tích hợp sẵn Vietsub (Hardsub). Một số phim có tùy chọn bật/tắt phụ đề ở góc dưới bên phải Player (biểu tượng CC).</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color:#fff; margin: 30px 0 15px 0; border-left:4px solid #00cc33; padding-left:10px;">3. SỬ DỤNG CHỨC NĂNG THƯ VIỆN</h3>
+
+            <div class="accordion-item">
+                <button class="accordion-button">3.1. Cách thêm phim vào tủ yêu thích</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Khi thấy một bộ phim hay, bạn hãy nhấn vào nút <strong>"+ Thêm vào DS"</strong> (hoặc "Thêm vào Tủ Phim") nằm cạnh nút Xem Ngay.</p>
+                        <p>Phim sẽ được lưu vào mục <strong>"Tủ phim yêu thích"</strong> trong menu cá nhân của bạn.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">3.2. Xem lại lịch sử các phim đã xem</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Hệ thống tự động lưu lại tiến độ xem phim của bạn.</p>
+                        <p>Để xem lại, hãy rê chuột vào tên tài khoản ở góc phải -> Chọn <strong>"Lịch sử xem"</strong> (hoặc "History"). Bạn có thể nhấn vào tên phim để xem tiếp đoạn đang dở.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color:#fff; margin: 30px 0 15px 0; border-left:4px solid #00cc33; padding-left:10px;">4. CÁC LỖI THƯỜNG GẶP</h3>
+
+            <div class="accordion-item">
+                <button class="accordion-button">4.1. Video không chạy (Màn hình đen)</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Nguyên nhân có thể do trình duyệt chặn Autoplay hoặc đường truyền mạng.</p>
+                        <p><strong>Khắc phục:</strong></p>
+                        <ul>
+                            <li>Nhấn F5 để tải lại trang.</li>
+                            <li>Thử mở bằng trình duyệt khác (Chrome, Edge, Firefox).</li>
+                            <li>Kiểm tra kết nối mạng.</li>
+                            <li>Nếu vẫn không được, vui lòng nhấn nút "Báo lỗi" bên dưới video.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">4.2. Phim bị giật/lag</button>
+                <div class="accordion-content">
+                    <div class="content-inner">
+                        <p>Vui lòng kiểm tra tốc độ mạng. Bạn có thể thử giảm chất lượng video (nếu Player hỗ trợ) hoặc tạm dừng (Pause) khoảng 1-2 phút để video tải trước (buffer) rồi xem tiếp.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion-button");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function () {
+            this.classList.toggle("active");
+            var content = this.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    }
+</script>

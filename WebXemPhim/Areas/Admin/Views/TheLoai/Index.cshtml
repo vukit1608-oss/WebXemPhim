@@ -1,0 +1,44 @@
+﻿@model IEnumerable<WebXemPhim.Models.TheLoai>
+@{ ViewBag.Title = "Quản lý Thể loại"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container" style="margin-top:20px; min-height:800px;">
+    <h2 class="admin-title"><i class="glyphicon glyphicon-tags"></i> DANH MỤC THỂ LOẠI</h2>
+
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-md-6">
+            <a href="@Url.Action("Index", "Home2", new { area = "Admin" })" class="btn btn-success btn-lg" style="border: 1px solid #00cc33;">
+                <i class="glyphicon glyphicon-arrow-left"></i> Về trang chủ Admin
+            </a>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-success">
+                <i class="glyphicon glyphicon-plus"></i> Thêm thể loại
+            </a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table admin-table" style="width: 60%;">
+            <thead>
+                <tr>
+                    <th>Tên Thể Loại</th>
+                    <th>Mô Tả</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="font-weight:bold; font-size:16px;">@item.TenTheLoai</td>
+                        <td>@item.MoTa</td>
+                        <td>
+                            <a href="@Url.Action("Edit", new { id = item.ID })" class="btn btn-primary btn-xs btn-action"><i class="glyphicon glyphicon-pencil"></i></a>
+                            <a href="@Url.Action("Delete", new { id = item.ID })" class="btn btn-danger btn-xs btn-action"><i class="glyphicon glyphicon-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

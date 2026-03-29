@@ -1,0 +1,120 @@
+﻿@model IEnumerable<WebXemPhim.Models.TapPhim>
+
+@{
+    ViewBag.Title = "Quản lý Tập phim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // [LOGIC MỚI]: Gom nhóm các tập phim theo PhimID
+    var groupedEpisodes = Model.GroupBy(t => t.Phim)
+                               .OrderBy(g => g.Key.TenPhim); // Sắp xếp tên phim A-Z
+}
+
+<div class="container" style="margin-top:20px; min-height:800px;">
+
+    <h2 class="admin-title"><i class="glyphicon glyphicon-list"></i> DANH SÁCH TẬP PHIM</h2>
+
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-md-6">
+            <a href="@Url.Action("Index", "Home2", new { area = "Admin" })" class="btn btn-success btn-lg" style="border: 1px solid #00cc33;">
+                <i class="glyphicon glyphicon-arrow-left"></i> Về trang chủ Admin
+            </a>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-success">
+                <i class="glyphicon glyphicon-plus"></i> Thêm tập mới
+            </a>
+        </div>
+    </div>
+
+    @if (!groupedEpisodes.Any())
+    {
+        <div class="alert alert-warning text-center">Chưa có tập phim nào được thêm.</div>
+    }
+    else
+    {
+        // Duyệt qua từng nhóm Phim
+        foreach (var group in groupedEpisodes)
+        {
+            var phim = group.Key;
+
+            <div class="movie-episode-group" style="margin-bottom: 30px;">
+
+                <div class="group-header" style="background: #333; padding: 10px 15px; border-radius: 5px 5px 0 0; border-left: 5px solid #00cc33;">
+                    <h4 style="margin: 0; color: #fff; font-weight: bold;">
+                        <i class="glyphicon glyphicon-film"></i> @phim.TenPhim
+                        <span class="badge pull-right" style="background: #00cc33; color: #000;">Tổng: @group.Count() tập</span>
+                    </h4>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table admin-table" style="margin-bottom: 0;">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%; border-bottom: 2px solid #00cc33 !important;">Tên Tập</th>
+                                <th style="width: 10%; text-align: center; border-bottom: 2px solid #00cc33 !important; ">Số Tập</th>
+                                <th style="width: 30%; border-bottom: 2px solid #00cc33 !important;">Link Server</th>
+                                <th style="width: 20%; border-bottom: 2px solid #00cc33 !important;">Cập nhật</th>
+                                <th style="width: 20%; text-align: center; border-bottom: 2px solid #00cc33 !important;">Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in group.OrderBy(x => x.SoTap))
+                            {
+                                <tr>
+                                    <td style="font-weight: bold; color: #00cc33;">
+                                        @item.TenTap
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge" style="background:#444;">@item.SoTap</span>
+                                    </td>
+                                    <td>
+                                        <div style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color:#888;">
+                                            <i class="glyphicon glyphicon-link"></i> <a href="@item.LinkServer1" target="_blank" style="color:#5bc0de;">Check Link</a>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @string.Format("{0:dd/MM/yyyy}", item.NgayCapNhat)
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="@Url.Action("Edit", new { id = item.ID })" class="btn btn-primary btn-xs btn-action" title="Sửa">
+                                            <i class="glyphicon glyphicon-pencil"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = item.ID })" class="btn btn-danger btn-xs btn-action" title="Xóa">
+                                            <i class="glyphicon glyphicon-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+<style>
+    .admin-table {
+        background-color: #23252b;
+        color: #ddd;
+        border: 1px solid #333;
+    }
+
+        .admin-table th {
+            background-color: #1a1c22;
+            color: #bbb;
+            text-transform: uppercase;
+            font-size: 12px;
+            padding: 10px !important;
+        }
+
+        .admin-table td {
+            border-top: 1px solid #333 !important;
+            vertical-align: middle !important;
+            padding: 10px 15px !important;
+        }
+
+        .admin-table tr:hover {
+            background-color: #2c2f36;
+        }
+</style>

@@ -1,0 +1,55 @@
+﻿@model IEnumerable<WebXemPhim.Models.NguoiDung>
+@{ ViewBag.Title = "Quản lý Người dùng"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="container" style="margin-top:20px; min-height:800px;">
+    <h2 class="admin-title"><i class="glyphicon glyphicon-user"></i> DANH SÁCH THÀNH VIÊN</h2>
+
+    <p>
+        <a href="@Url.Action("Index", "Home2", new { area = "Admin" })" class="btn btn-success btn-lg">
+            <i class="glyphicon glyphicon-arrow-left"></i> Về trang chủ Admin
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table admin-table">
+            <thead>
+                <tr>
+                    <th>Tài khoản</th>
+                    <th>Họ Tên</th>
+                    <th>Email / SĐT</th>
+                    <th>Ngày Sinh</th>
+                    <th>Trạng Thái</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="color:#00cc33; font-weight:bold;">@item.TenDangNhap</td>
+                        <td>@item.HoTen</td>
+                        <td>
+                            @item.Email <br />
+                            <small class="text-muted">@item.SoDienThoai</small>
+                        </td>
+                        <td>@String.Format("{0:dd/MM/yyyy}", item.NgaySinh)</td>
+                        <td>
+                            @if (item.TrangThai == true)
+                            {
+                                <span class="badge-active">Hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge-locked">Đã khóa</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Edit", new { id = item.ID })" class="btn btn-primary btn-xs btn-action">Sửa/Khóa</a>
+                            <a href="@Url.Action("Delete", new { id = item.ID })" class="btn btn-danger btn-xs btn-action">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

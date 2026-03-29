@@ -1,0 +1,221 @@
+﻿@{
+    ViewBag.Title = "Quyền riêng tư";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* --- CSS RIÊNG CHO TRANG QUYỀN RIÊNG TƯ --- */
+    .privacy-container {
+        background-color: #111319; /* Nền đen */
+        color: #ddd;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 50px 0;
+        min-height: 800px;
+    }
+
+    .privacy-header {
+        margin-bottom: 40px;
+    }
+
+        .privacy-header h1 {
+            color: #00cc33; /* Màu xanh lá mạ giống ảnh */
+            font-size: 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .privacy-header p {
+            font-size: 14px;
+            color: #fff;
+            font-weight: 500;
+        }
+
+    /* Accordion Style (Danh sách thả xuống) */
+    .accordion-list {
+        border-top: 1px solid #333;
+    }
+
+    .accordion-item {
+        border-bottom: 1px solid #333;
+    }
+
+    .accordion-button {
+        background: none;
+        border: none;
+        color: #00cc33; /* Màu chữ tiêu đề xanh */
+        width: 100%;
+        text-align: left;
+        padding: 15px 0;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.3s;
+        outline: none;
+    }
+
+        .accordion-button:hover {
+            color: #fff; /* Hover đổi màu trắng */
+            padding-left: 10px; /* Hiệu ứng dịch chuyển */
+        }
+
+        /* Mũi tên chỉ xuống */
+        .accordion-button::after {
+            content: '\2304'; /* Ký tự mũi tên */
+            font-size: 18px;
+            color: #fff;
+            transition: transform 0.3s;
+        }
+
+        /* Khi active thì xoay mũi tên lên */
+        .accordion-button.active::after {
+            transform: rotate(180deg);
+        }
+
+    /* Nội dung bên trong (Mặc định ẩn) */
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        background-color: #1a1c22;
+        color: #ccc;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+        .accordion-content p {
+            padding: 15px 10px;
+            margin: 0;
+        }
+
+    .update-date {
+        margin-top: 40px;
+        font-size: 13px;
+        color: #fff;
+        font-weight: bold;
+    }
+</style>
+
+<div class="privacy-container">
+    <div class="container">
+
+        <div class="privacy-header">
+            <h1>CHÍNH SÁCH QUYỀN RIÊNG TƯ</h1>
+            <p>CHÍNH SÁCH QUYỀN RIÊNG TƯ quy định cách thức Xem Phim Lậu sử dụng và bảo vệ Dữ liệu bao gồm các thông tin cá nhân của người sử dụng dịch vụ trên Xem Phim Lậu.</p>
+        </div>
+
+        <div class="accordion-list">
+            <div class="accordion-item">
+                <button class="accordion-button">1. Giải thích từ ngữ</button>
+                <div class="accordion-content">
+                    <p>"Dữ liệu cá nhân" là thông tin gắn liền với việc xác định một cá nhân cụ thể. "Xử lý dữ liệu" là các hoạt động tác động tới dữ liệu cá nhân như: thu thập, ghi chép, lưu trữ, chỉnh sửa, chia sẻ...</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">2. Dữ liệu:</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi thu thập các loại dữ liệu sau khi bạn sử dụng dịch vụ: Tên hiển thị, Địa chỉ Email, Số điện thoại, Lịch sử xem phim, Địa chỉ IP, Loại thiết bị sử dụng.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">3. Độ tuổi:</button>
+                <div class="accordion-content">
+                    <p>Dịch vụ này chỉ dành cho người dùng từ 13 tuổi trở lên. Nếu bạn dưới 13 tuổi, vui lòng sử dụng dưới sự giám sát và đồng ý của phụ huynh hoặc người giám hộ hợp pháp.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">4. Thu thập:</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi thu thập thông tin khi bạn: Đăng ký tài khoản mới, Đăng nhập vào hệ thống, Xem phim, Gửi bình luận/đánh giá, Liên hệ với bộ phận hỗ trợ khách hàng.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">5. Sử dụng:</button>
+                <div class="accordion-content">
+                    <p>Dữ liệu được sử dụng để: Cung cấp và duy trì dịch vụ, Cải thiện trải nghiệm người dùng, Đề xuất phim phù hợp sở thích, Gửi thông báo về phim mới hoặc thay đổi chính sách.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">6. Chia sẻ thông tin:</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi cam kết không bán thông tin cá nhân của bạn cho bên thứ ba. Thông tin chỉ được chia sẻ khi có yêu cầu từ cơ quan pháp luật hoặc để bảo vệ quyền lợi hợp pháp của chúng tôi.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">7. Bảo vệ thông tin:</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi áp dụng các biện pháp kỹ thuật và an ninh phù hợp để bảo vệ dữ liệu cá nhân của bạn khỏi bị truy cập trái phép, sử dụng sai mục đích hoặc bị mất mát.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">8. Biên tập, xoá:</button>
+                <div class="accordion-content">
+                    <p>Bạn có quyền truy cập, chỉnh sửa hoặc yêu cầu xóa dữ liệu cá nhân của mình bất cứ lúc nào bằng cách truy cập vào trang "Tài khoản của tôi" hoặc liên hệ với bộ phận CSKH.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">9. Quảng cáo của bên thứ ba:</button>
+                <div class="accordion-content">
+                    <p>Website có thể hiển thị quảng cáo từ các đối tác thứ ba. Các đối tác này có thể sử dụng cookie để hiển thị quảng cáo phù hợp với bạn. Chúng tôi không kiểm soát việc sử dụng cookie của họ.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">10. Mạng xã hội:</button>
+                <div class="accordion-content">
+                    <p>Nếu bạn đăng nhập bằng tài khoản mạng xã hội (Facebook, Google), chúng tôi sẽ thu thập thông tin hồ sơ công khai của bạn từ các nền tảng đó theo sự cho phép của bạn.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">11. Thay đổi điều khoản:</button>
+                <div class="accordion-content">
+                    <p>Chúng tôi có thể cập nhật Chính sách quyền riêng tư này theo thời gian. Mọi thay đổi sẽ được thông báo trên website và có hiệu lực ngay khi đăng tải.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <button class="accordion-button">12. Đồng ý của quý khách:</button>
+                <div class="accordion-content">
+                    <p>Bằng việc tiếp tục sử dụng dịch vụ của chúng tôi, bạn đồng ý với các điều khoản trong Chính sách quyền riêng tư này.</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="update-date">Bản cập nhật mới nhất: ngày 2/7/2026</p>
+
+    </div>
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("accordion-button");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function () {
+            // Toggle class active để xoay mũi tên
+            this.classList.toggle("active");
+
+            // Lấy phần nội dung ngay sau nút bấm
+            var content = this.nextElementSibling;
+
+            // Nếu đang mở thì đóng lại, nếu đang đóng thì mở ra (dựa vào max-height)
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    }
+</script>

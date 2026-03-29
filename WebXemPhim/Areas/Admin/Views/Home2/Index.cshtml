@@ -1,0 +1,167 @@
+﻿@{
+    ViewBag.Title = "Dashboard Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Hoặc Layout Admin riêng nếu có
+}
+
+<style>
+    /* CSS RIÊNG CHO DASHBOARD ADMIN */
+    .admin-container {
+        padding: 40px 0;
+        background-color: #111319;
+        min-height: 100vh;
+        color: #fff;
+    }
+
+    .admin-header {
+        text-align: center;
+        margin-bottom: 50px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 20px;
+    }
+
+        .admin-header h2 {
+            color: #00cc33; /* Xanh thương hiệu */
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 32px;
+        }
+
+    /* Card Style */
+    .admin-card {
+        background: #1a1c22;
+        border-radius: 10px;
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 1px solid #333;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        margin-bottom: 30px;
+        display: block;
+        text-decoration: none !important;
+    }
+
+        .admin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 204, 51, 0.2);
+            border-color: #00cc33;
+        }
+
+    .card-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+        display: inline-block;
+        padding: 20px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.05);
+    }
+
+    .admin-card h3 {
+        color: #fff;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .admin-card p {
+        color: #888;
+        font-size: 14px;
+    }
+
+    /* Màu sắc riêng cho từng Card */
+    .card-blue .card-icon {
+        color: #337ab7;
+    }
+
+    .card-yellow .card-icon {
+        color: #f0ad4e;
+    }
+
+    .card-cyan .card-icon {
+        color: #5bc0de;
+    }
+
+    .card-red .card-icon {
+        color: #d9534f;
+    }
+
+    .card-purple .card-icon {
+        color: #9b59b6;
+    }
+
+    .back-home-btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 25px;
+        background: #333;
+        color: #fff;
+        border-radius: 30px;
+        font-weight: bold;
+        border: 1px solid #555;
+        transition: 0.3s;
+    }
+
+        .back-home-btn:hover {
+            background: #00cc33;
+            border-color: #00cc33;
+            color: #fff;
+        }
+</style>
+
+<div class="admin-container">
+    <div class="container">
+
+        <div class="admin-header">
+            <h2><i class="glyphicon glyphicon-dashboard"></i> HỆ THỐNG QUẢN TRỊ</h2>
+            <p>Chào mừng Admin, hãy chọn chức năng cần quản lý</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <a href="/Admin/Phim2" class="admin-card card-blue">
+                    <div class="card-icon"><i class="glyphicon glyphicon-film"></i></div>
+                    <h3>QUẢN LÝ PHIM</h3>
+                    <p>Thêm, Xóa, Sửa danh sách phim</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/Admin/TapPhim" class="admin-card card-yellow">
+                    <div class="card-icon"><i class="glyphicon glyphicon-list-alt"></i></div>
+                    <h3>QUẢN LÝ TẬP PHIM</h3>
+                    <p>Cập nhật link phim, thêm tập mới</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/Admin/TheLoai" class="admin-card card-cyan">
+                    <div class="card-icon"><i class="glyphicon glyphicon-tags"></i></div>
+                    <h3>QUẢN LÝ THỂ LOẠI</h3>
+                    <p>Chỉnh sửa danh mục thể loại</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/Admin/NguoiDung" class="admin-card card-red">
+                    <div class="card-icon"><i class="glyphicon glyphicon-user"></i></div>
+                    <h3>NGƯỜI DÙNG</h3>
+                    <p>Quản lý thành viên, khóa tài khoản</p>
+                </a>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <a href="/Admin/BinhLuan" class="admin-card card-purple">
+                    <div class="card-icon"><i class="glyphicon glyphicon-comment"></i></div>
+                    <h3>BÌNH LUẬN</h3>
+                    <p>Kiểm duyệt, xóa bình luận spam</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="/" class="back-home-btn">
+                <i class="glyphicon glyphicon-arrow-left"></i> Quay về Trang chủ Website
+            </a>
+        </div>
+
+    </div>
+</div>
